@@ -1,0 +1,1820 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PsychroLab Pro — الخريطة السيكرومترية التفاعلية</title>
+  <style>
+    :root {
+      /* Light Mode (Default - Clean Engineering & Classic Carrier Paper) */
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-chart: #fcfbf7;
+      --border: #d8e1ec;
+      --border-strong: #94a3b8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #e0f2fe;
+      --success: #047857;
+      --danger: #be123c;
+      --warning: #b45309;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+
+
+      /* Carrier SI Chart Colors (Light Paper) */
+      --chart-grid-major: #8bb8a8;
+      --chart-grid-minor: #d4e8e0;
+      --chart-sat: #0f2942;
+      --chart-rh: #1e6091;
+      --chart-wb: #9e2a4b;
+      --chart-h: #9e2a4b;
+      --chart-vol: #1b4332;
+      --chart-axis-text: #1e293b;
+      --chart-point: #dc2626;
+      --chart-process: #0284c7;
+    }
+
+
+    [data-theme="dark"] {
+      /* Dark Blueprint Studio Mode */
+      --bg-page: #0b1120;
+      --bg-card: #111a2e;
+      --bg-subtle: #16223a;
+      --bg-chart: #0d1628;
+      --border: #233554;
+      --border-strong: #3b5278;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --success: #34d399;
+      --danger: #fb7185;
+      --warning: #fbbf24;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+
+
+      /* Blueprint Chart Colors (Dark) */
+      --chart-grid-major: #1e3a5f;
+      --chart-grid-minor: #13253e;
+      --chart-sat: #38bdf8;
+      --chart-rh: #60a5fa;
+      --chart-wb: #f472b6;
+      --chart-h: #fb7185;
+      --chart-vol: #34d399;
+      --chart-axis-text: #cbd5e1;
+      --chart-point: #facc15;
+      --chart-process: #38bdf8;
+    }
+
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .mono { font-family: "Consolas", "Courier New", monospace; direction: ltr; unicode-bidi: embed; }
+
+
+    /* Header */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+    }
+    .brand h1 { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.2px; }
+    .brand p { font-size: 0.78rem; color: var(--text-muted); }
+
+
+    .header-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .pill-group {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 8px; font-size: 0.82rem;
+    }
+    .pill-group input, .pill-group select {
+      background: var(--bg-card); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 3px 6px; font-size: 0.82rem; width: 82px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--bg-subtle); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 12px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent); color: #ffffff; border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); color: #ffffff; }
+    .btn-sm { padding: 4px 9px; font-size: 0.78rem; }
+
+
+    /* Main Container: Vertical Flow (Chart on TOP, Numbers & Controls BELOW) */
+    main {
+      max-width: 1440px;
+      margin: 16px auto 40px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .card-title { font-size: 0.98rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+
+    /* TOP HERO CHART SECTION */
+    .chart-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .layer-toggle {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.78rem; color: var(--text-muted);
+      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 3px 8px; border-radius: 6px; cursor: pointer; user-select: none;
+    }
+    .layer-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+
+    .chart-stage {
+      position: relative;
+      width: 100%;
+      background: var(--bg-chart);
+      overflow: hidden;
+      cursor: crosshair;
+      user-select: none;
+    }
+    #psychroSvg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 68vh;
+      min-height: 420px;
+    }
+    .hud-tooltip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      box-shadow: var(--shadow);
+      pointer-events: none;
+      opacity: 0.96;
+      direction: ltr;
+      text-align: left;
+      z-index: 10;
+    }
+    .hud-tooltip strong { color: var(--accent); }
+    .chart-legend {
+      padding: 8px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 0.78rem; color: var(--text-muted);
+    }
+    .legend-items { display: flex; flex-wrap: wrap; gap: 14px; }
+    .legend-dot {
+      display: inline-block; width: 12px; height: 3px; vertical-align: middle; margin-inline-end: 5px; border-radius: 2px;
+    }
+
+
+    /* TABS BELOW CHART */
+    .tabs-nav {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: var(--shadow);
+    }
+    .tab-btn {
+      flex: 1 1 180px;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(3, 105, 161, 0.25);
+    }
+    .tab-pane { display: none; flex-direction: column; gap: 16px; }
+    .tab-pane.active { display: flex; }
+
+
+    /* INPUT BAR */
+    .input-panel {
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+    .field input, .field select {
+      background: var(--bg-subtle); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 11px; font-size: 0.92rem; font-weight: 600;
+    }
+    .field input:focus, .field select:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .error-banner {
+      display: none;
+      background: rgba(190, 18, 60, 0.1);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .presets-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      padding-top: 8px; border-top: 1px dashed var(--border);
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+
+
+    /* PROPERTY READOUT CARDS GRID (THE NUMBERS) */
+    .props-grid {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+    .prop-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      transition: transform 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+    .prop-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .prop-card.highlight { border-color: var(--accent); background: var(--accent-soft); }
+    .prop-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .prop-val { font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin: 4px 0 2px; }
+    .prop-sub { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+
+
+    /* STEP-BY-STEP MATH PANEL */
+    .math-steps {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .math-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 13px;
+    }
+    .math-box h4 { font-size: 0.82rem; color: var(--accent); margin-bottom: 4px; }
+    .math-eq {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.82rem; color: var(--text-main);
+      direction: ltr; text-align: left; white-space: pre-wrap;
+    }
+
+
+    /* GUIDE STEPS */
+    .guide-grid {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .guide-step {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .guide-step:hover, .guide-step.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .guide-step h4 { font-size: 0.88rem; margin-bottom: 4px; color: var(--text-main); }
+    .guide-step p { font-size: 0.79rem; color: var(--text-muted); }
+
+
+    /* TABLES */
+    .table-wrap { overflow-x: auto; padding: 14px 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td {
+      padding: 9px 10px; border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    th { background: var(--bg-subtle); font-weight: 700; color: var(--text-muted); }
+
+
+    /* QUIZ */
+    .quiz-box { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .quiz-score {
+      padding: 12px 16px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      font-weight: 700; display: none;
+    }
+
+
+    /* PRINT B&W OPTIMIZATION */
+    @media print {
+      header, .tabs-nav, .chart-toolbar, .presets-bar, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .card { box-shadow: none !important; border: 1px solid #000 !important; break-inside: avoid; }
+      .chart-stage { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body>
+
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">Ψ</div>
+      <div>
+        <h1 data-ar="PsychroLab Pro — الخريطة السيكرومترية التفاعلية" data-en="PsychroLab Pro — Interactive SI Psychrometric Chart">PsychroLab Pro — الخريطة السيكرومترية التفاعلية</h1>
+        <p data-ar="خريطة كارير SI المتجهة + حاسبة عمليات التكييف (شيت 4)" data-en="Carrier SI Vector Chart + Full HVAC Process Solver">خريطة كارير SI المتجهة + حاسبة عمليات التكييف (شيت 4)</p>
+      </div>
+    </div>
+
+
+    <div class="header-controls">
+      <div class="pill-group">
+        <span data-ar="الضغط (kPa):" data-en="Pressure (kPa):">الضغط (kPa):</span>
+        <input type="number" id="pressureInput" value="101.325" step="0.1" min="60" max="120" />
+        <button class="btn btn-sm" id="btnPStd" title="Sea Level">101.325</button>
+        <button class="btn btn-sm" id="btnPBar" title="1 bar">100</button>
+      </div>
+
+
+      <button class="btn" id="btnLang">EN / عربي</button>
+      <button class="btn" id="btnTheme" data-ar="🌙 الوضع الداكن" data-en="🌙 Dark Mode">🌙 الوضع الداكن</button>
+      <button class="btn" id="btnExportPng" data-ar="📷 حفظ PNG" data-en="📷 Export PNG">📷 حفظ PNG</button>
+      <button class="btn" onclick="window.print()" data-ar="🖨️ طباعة" data-en="🖨️ Print">🖨️ طباعة</button>
+    </div>
+  </div>
+</header>
+
+
+<main>
+  <!-- 1. TOP OF SCREEN: INTERACTIVE CARRIER SI PSYCHROMETRIC CHART -->
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span data-ar="📈 الخريطة السيكرومترية التفاعلية (Carrier SI: -10°C إلى 55°C)" data-en="📈 Interactive Carrier SI Psychrometric Chart (-10°C to 55°C)">📈 الخريطة السيكرومترية التفاعلية (Carrier SI: -10°C إلى 55°C)</span>
+      </div>
+      <div class="chart-toolbar">
+        <label class="layer-toggle"><input type="checkbox" id="chkRH" checked /> <span data-ar="الرطوبة النسبية RH" data-en="RH Curves">الرطوبة النسبية RH</span></label>
+        <label class="layer-toggle"><input type="checkbox" id="chkWB" checked /> <span data-ar="الرتبة والإنثالبي" data-en="WBT & Enthalpy">الرطبة والإنثالبي</span></label>
+        <label class="layer-toggle"><input type="checkbox" id="chkVol" checked /> <span data-ar="الحجم النوعي v" data-en="Spec. Volume">الحجم النوعي v</span></label>
+        <label class="layer-toggle"><input type="checkbox" id="chkRays" checked /> <span data-ar="خطوط الإسقاط" data-en="Projection Rays">خطوط الإسقاط</span></label>
+        <button class="btn btn-sm" id="btnZoomIn">＋</button>
+        <button class="btn btn-sm" id="btnZoomOut">－</button>
+        <button class="btn btn-sm" id="btnResetZoom" data-ar="إعادة الضبط" data-en="Reset View">إعادة الضبط</button>
+      </div>
+    </div>
+
+
+    <div class="chart-stage" id="chartStage">
+      <div class="hud-tooltip" id="hudTooltip">
+        <strong id="hudTitle">Hover / Click on Chart</strong><br />
+        <span id="hudBody">Tdb: -- °C | ω: -- g/kg | RH: -- % | h: -- kJ/kg</span>
+      </div>
+      <svg id="psychroSvg" viewBox="0 0 1160 660" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+
+
+    <div class="chart-legend">
+      <div class="legend-items">
+        <span><i class="legend-dot" style="background:var(--chart-sat)"></i><span data-ar="منحنى التشبع (100% RH)" data-en="Saturation (100% RH)">منحنى التشبع (100% RH)</span></span>
+        <span><i class="legend-dot" style="background:var(--chart-rh)"></i><span data-ar="الرطوبة النسبية (RH%)" data-en="Relative Humidity">الرطوبة النسبية (RH%)</span></span>
+        <span><i class="legend-dot" style="background:var(--chart-wb)"></i><span data-ar="درجة الحرارة الرطبة والإنثالبي (WBT / h)" data-en="Wet Bulb & Enthalpy">درجة الحرارة الرطبة والإنثالبي (WBT / h)</span></span>
+        <span><i class="legend-dot" style="background:var(--chart-vol)"></i><span data-ar="الحجم النوعي (m³/kg)" data-en="Specific Volume">الحجم النوعي (m³/kg)</span></span>
+      </div>
+      <span data-ar="💡 انقر مباشرة على أي نقطة في الخريطة لحساب خصائصها فوراً" data-en="💡 Click anywhere on the chart to plot & calculate instantly">💡 انقر مباشرة على أي نقطة في الخريطة لحساب خصائصها فوراً</span>
+    </div>
+  </section>
+
+
+  <!-- 2. NAVIGATION TABS DIRECTLY BELOW CHART -->
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="tab-state" data-ar="1. حساب النقطة والأرقام (State Solver)" data-en="1. State Point Solver & Numbers">1. حساب النقطة والأرقام (State Solver)</button>
+    <button class="tab-btn" data-tab="tab-guide" data-ar="2. تعلم استخراج القيم من الخريطة" data-en="2. How to Read the Chart">2. تعلم استخراج القيم من الخريطة</button>
+    <button class="tab-btn" data-tab="tab-process" data-ar="3. حل عمليات التكييف (شيت 4)" data-en="3. HVAC Process Solver">3. حل عمليات التكييف (شيت 4)</button>
+    <button class="tab-btn" data-tab="tab-quiz" data-ar="4. اختبر مهاراتك (Quiz)" data-en="4. Practice Quiz">4. اختبر مهاراتك (Quiz)</button>
+  </nav>
+
+
+  <!-- TAB 1: STATE POINT SOLVER + ALL NUMBERS + EQUATIONS -->
+  <section id="tab-state" class="tab-pane active">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" data-ar="🎯 أدخل أي معطيين لحساب جميع الخصائص وتقاطع الخطوط" data-en="🎯 Enter Any 2 Properties to Compute All Outputs">🎯 أدخل أي معطيين لحساب جميع الخصائص وتقاطع الخطوط</div>
+      </div>
+      <div class="input-panel">
+        <div class="input-row">
+          <div class="field">
+            <label data-ar="نوع المعطيين (Input Pair)" data-en="Input Pair">نوع المعطيين (Input Pair)</label>
+            <select id="inputPair">
+              <option value="Tdb_w">Tdb (°C) + ω (g/kg)</option>
+              <option value="Tdb_RH" selected>Tdb (°C) + RH (%)</option>
+              <option value="Tdb_Twb">Tdb (°C) + Twb (°C)</option>
+              <option value="Tdb_Tdp">Tdb (°C) + Tdp (°C)</option>
+              <option value="Tdb_h">Tdb (°C) + h (kJ/kg)</option>
+              <option value="Twb_RH">Twb (°C) + RH (%)</option>
+              <option value="h_w">h (kJ/kg) + ω (g/kg)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="lblVal1">Dry Bulb Temp Tdb (°C)</label>
+            <input type="number" id="val1" value="35" step="0.1" />
+          </div>
+          <div class="field">
+            <label id="lblVal2">Relative Humidity RH (%)</label>
+            <input type="number" id="val2" value="50" step="0.1" />
+          </div>
+          <div class="field">
+            <button class="btn btn-primary" id="btnSolveState" style="height:40px; justify-content:center;" data-ar="⚡ احسب وحدد على الخريطة" data-en="⚡ Calculate & Plot">⚡ احسب وحدد على الخريطة</button>
+          </div>
+        </div>
+
+
+        <div class="error-banner" id="stateError"></div>
+
+
+        <div class="presets-bar">
+          <span data-ar="أمثلة سريعة من شيت (4):" data-en="Quick Sheet (4) Presets:">أمثلة سريعة من شيت (4):</span>
+          <button class="btn btn-sm" onclick="loadStatePreset('Tdb_w', 20, 9.5, 101.325)">Q1 (20°C, ω=9.5 g/kg)</button>
+          <button class="btn btn-sm" onclick="loadStatePreset('Tdb_Twb', 35, 25, 101.32)">Q2 (35°C DB, 25°C WB)</button>
+          <button class="btn btn-sm" onclick="loadStatePreset('Tdb_RH', 17, 60, 101.325)">Q3 (17°C, 60% RH)</button>
+          <button class="btn btn-sm" onclick="loadStatePreset('Tdb_RH', 35, 50, 101.325)">Q4/Q8/Q12 (35°C, 50% RH)</button>
+          <button class="btn btn-sm" onclick="loadStatePreset('Tdb_RH', 38, 75, 100)">Q9 (38°C, 75% RH, 1 bar)</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- CALCULATED NUMBERS CARDS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" data-ar="📊 جميع القيم والخصائص المستخرجة (انقر على أي بطاقة لتتبع خطها على الخريطة)" data-en="📊 Calculated Properties (Click any card to highlight its ray on the chart)">📊 جميع القيم والخصائص المستخرجة (انقر على أي بطاقة لتتبع خطها على الخريطة)</div>
+      </div>
+      <div class="props-grid" id="propsGrid"></div>
+    </div>
+
+
+    <!-- STEP-BY-STEP EQUATIONS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" data-ar="📐 خطوات الحساب والمعادلات المستخدمة (طبقاً للمحاضرة 9 و 10)" data-en="📐 Step-by-Step Thermodynamic Equations">📐 خطوات الحساب والمعادلات المستخدمة (طبقاً للمحاضرة 9 و 10)</div>
+      </div>
+      <div class="math-steps" id="stateMathSteps"></div>
+    </div>
+  </section>
+
+
+  <!-- TAB 2: INTERACTIVE CHART READING GUIDE -->
+  <section id="tab-guide" class="tab-pane">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" data-ar="🧭 دليل عملي: كيف تستخرج كل قيمة من الخريطة الورقية خطوة بخطوة؟" data-en="🧭 Interactive Guide: How to Extract Every Property Manually">🧭 دليل عملي: كيف تستخرج كل قيمة من الخريطة الورقية خطوة بخطوة؟</div>
+        <button class="btn btn-primary btn-sm" id="btnShowAllRays" data-ar="عرض جميع الخطوط معاً" data-en="Show All Rays">عرض جميع الخطوط معاً</button>
+      </div>
+      <div class="guide-grid" id="guideGrid">
+        <div class="guide-step active" data-ray="all">
+          <h4>0. نقطة التقاطع (State Point)</h4>
+          <p>تحدد النقطة بتقاطع خطي المعطيين (مثلاً الخط الرأسي لدرجة الحرارة الجافة مع الخط الأفقي لـ ω أو منحنى RH).</p>
+        </div>
+        <div class="guide-step" data-ray="Tdb">
+          <h4>1. درجة الحرارة الجافة (Tdb)</h4>
+          <p>انزل بخط رأسي مستقيم تماماً من النقطة إلى المحور الأفقي السفلي واقرأ القيمة بـ °C.</p>
+        </div>
+        <div class="guide-step" data-ray="w">
+          <h4>2. الرطوبة النوعية (ω)</h4>
+          <p>اتجه بخط أفقي تماماً من النقطة نحو اليمين حتى تصل لمحور المحتوى الرطوبي (g/kg dry air) واقسم على 1000 للحصول على kg/kg.</p>
+        </div>
+        <div class="guide-step" data-ray="Tdp">
+          <h4>3. درجة حرارة الندى (Tdp)</h4>
+          <p>اتجه بخط أفقي نحو اليسار حتى تصطدم بمنحنى التشبع (100% RH)، القراءة عند نقطة التقاطع هي Tdp.</p>
+        </div>
+        <div class="guide-step" data-ray="Twb">
+          <h4>4. درجة الحرارة الرطبة (Twb)</h4>
+          <p>تحرك بمحاذاة الخطوط المائلة (البنفسجية/العنابية) لأعلى ولليسار حتى منحنى التشبع واقرأ الرقم المكتوب عليه.</p>
+        </div>
+        <div class="guide-step" data-ray="h">
+          <h4>5. الإنثالبي النوعي (h)</h4>
+          <p>أكمل بنفس الخط المائل لأعلى ولليسار بعد منحنى التشبع حتى تصل لمسطرة الإنثالبي الخارجية (kJ/kg dry air).</p>
+        </div>
+        <div class="guide-step" data-ray="RH">
+          <h4>6. الرطوبة النسبية (RH%)</h4>
+          <p>اقرأ المنحنى المقوس المار بالنقطة (من 10% إلى 100%)، أو اعمل استكمالاً خطياً بين المنحنيين المحيطين بها.</p>
+        </div>
+        <div class="guide-step" data-ray="v">
+          <h4>7. الحجم النوعي (v)</h4>
+          <p>انظر لأقرب خطين مائلين بشدة (0.75، 0.80، 0.85، 0.90، 0.95 m³/kg) وقدّر القيمة بينهما.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TAB 3: HVAC PROCESSES & SHEET 4 SOLVER -->
+  <section id="tab-process" class="tab-pane">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" data-ar="⚙️ حلّال عمليات التكييف السيكرومترية (مع رسم المسار على الخريطة أعلى الشاشة)" data-en="⚙️ HVAC Psychrometric Process Solver">⚙️ حلّال عمليات التكييف السيكرومترية (مع رسم المسار على الخريطة أعلى الشاشة)</div>
+      </div>
+      <div class="input-panel">
+        <div class="input-row">
+          <div class="field">
+            <label data-ar="اختر العملية" data-en="Select Process">اختر العملية</label>
+            <select id="procType">
+              <option value="sensible">1. Sensible Heating / Cooling (تسخين أو تبريد محسوس)</option>
+              <option value="coil_adp">2. Cooling Coil with ADP & BF (ملف تبريد + معامل التمرير)</option>
+              <option value="washer">3. Air Washer / Evaporative Cooling (غاسل الهواء الأديباتي)</option>
+              <option value="desiccant">4. Silica Gel Drying + Cooling (تجفيف كيميائي + تبريد)</option>
+              <option value="heat_humid">5. Heating + Steam Humidification (تسخين وترطيب بالبخار)</option>
+              <option value="mixing">6. Adiabatic Mixing of 2 Streams (الخلط الأديباتي لتيارين)</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label data-ar="تحميل مسألة جاهزة من شيت (4)" data-en="Load Sheet (4) Problem">تحميل مسألة جاهزة من شيت (4)</label>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-sm" onclick="loadProcessPreset('Q4')">Q4</button>
+              <button class="btn btn-sm" onclick="loadProcessPreset('Q5')">Q5</button>
+              <button class="btn btn-sm" onclick="loadProcessPreset('Q8')">Q8</button>
+              <button class="btn btn-sm" onclick="loadProcessPreset('Q10')">Q10</button>
+              <button class="btn btn-sm" onclick="loadProcessPreset('Q11')">Q11</button>
+              <button class="btn btn-sm" onclick="loadProcessPreset('Q12')">Q12</button>
+              <button class="btn btn-sm" onclick="loadProcessPreset('Q13')">Q13</button>
+              <button class="btn btn-sm" onclick="loadProcessPreset('Q14')">Q14</button>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="input-row" id="procInputsContainer"></div>
+
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn btn-primary" id="btnSolveProcess" data-ar="🚀 احسب وارسم العملية على الخريطة" data-en="🚀 Solve & Plot Process">🚀 احسب وارسم العملية على الخريطة</button>
+          <button class="btn" id="btnClearProcess" data-ar="مسح المسار" data-en="Clear Process">مسح المسار</button>
+        </div>
+        <div class="error-banner" id="procError"></div>
+      </div>
+    </div>
+
+
+    <div class="card" id="procResultsCard" style="display:none;">
+      <div class="card-header">
+        <div class="card-title" data-ar="📋 نتائج العملية وجدول النقاط" data-en="📋 Process Summary & State Table">📋 نتائج العملية وجدول النقاط</div>
+      </div>
+      <div class="props-grid" id="procSummaryCards"></div>
+      <div class="table-wrap">
+        <table id="procStateTable">
+          <thead>
+            <tr>
+              <th>State</th><th>Tdb (°C)</th><th>Twb (°C)</th><th>Tdp (°C)</th>
+              <th>RH (%)</th><th>ω (g/kg)</th><th>h (kJ/kg)</th><th>v (m³/kg)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="math-steps" id="procMathSteps"></div>
+    </div>
+  </section>
+
+
+  <!-- TAB 4: PRACTICE QUIZ -->
+  <section id="tab-quiz" class="tab-pane">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" data-ar="🎓 اختبر قدرتك على استخراج القيم من الخريطة" data-en="🎓 Test Your Chart Reading Skills">🎓 اختبر قدرتك على استخراج القيم من الخريطة</div>
+        <button class="btn btn-primary btn-sm" id="btnNewQuiz" data-ar="🎲 سؤال عشوائي جديد" data-en="🎲 New Random Question">🎲 سؤال عشوائي جديد</button>
+      </div>
+      <div class="quiz-box">
+        <div id="quizPrompt" style="font-size:0.96rem; font-weight:700;"></div>
+        <p style="font-size:0.84rem; color:var(--text-muted);" data-ar="اقرأ القيم التقديرية من الخريطة بالأعلى ثم أدخلها هنا واضغط «تحقق من الإجابة»:" data-en="Read the estimated values from the chart above, enter them below, and click Check Answer:">اقرأ القيم التقديرية من الخريطة بالأعلى ثم أدخلها هنا واضغط «تحقق من الإجابة»:</p>
+        <div class="input-row">
+          <div class="field"><label>Estimated ω (g/kg)</label><input type="number" id="qEstW" step="0.1" placeholder="e.g. 14.5" /></div>
+          <div class="field"><label>Estimated h (kJ/kg)</label><input type="number" id="qEstH" step="0.5" placeholder="e.g. 68.0" /></div>
+          <div class="field"><label>Estimated Twb (°C)</label><input type="number" id="qEstTwb" step="0.2" placeholder="e.g. 23.0" /></div>
+          <div class="field"><button class="btn btn-primary" id="btnCheckQuiz" style="height:40px; justify-content:center;" data-ar="✅ تحقق من الإجابة" data-en="✅ Check Answer">✅ تحقق من الإجابة</button></div>
+        </div>
+        <div class="quiz-score" id="quizScore"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<script>
+// =========================================================================
+// 1. EXACT SI PSYCHROMETRIC PHYSICS ENGINE (IAPWS-95 & ASHRAE / LECTURE 9-10)
+// =========================================================================
+const Ra = 0.287055; // kJ/(kg.K)
+const Rv = 0.46152;  // kJ/(kg.K)
+
+
+function Psat_kPa(T_C) {
+  if (T_C >= 0) {
+    const Tc = 647.096, Pc = 22064.0;
+    const T = T_C + 273.15;
+    const tau = 1.0 - T / Tc;
+    const lnPr = (Tc / T) * (
+      -7.85951783 * tau + 1.84408259 * Math.pow(tau, 1.5)
+      - 11.7866497 * Math.pow(tau, 3) + 22.6807411 * Math.pow(tau, 3.5)
+      - 15.9618719 * Math.pow(tau, 4) + 1.80122502 * Math.pow(tau, 7.5)
+    );
+    return Pc * Math.exp(lnPr);
+  } else {
+    // Saturation over ice (Buck equation, kPa)
+    return 0.61115 * Math.exp((23.036 - T_C / 333.7) * (T_C / (279.82 + T_C)));
+  }
+}
+
+
+function Tsat_C(P_kPa) {
+  let lo = -40.0, hi = 100.0;
+  for (let i = 0; i < 65; i++) {
+    const mid = 0.5 * (lo + hi);
+    if (Psat_kPa(mid) < P_kPa) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+
+function omegaFromPv(Pv, P) { return 0.622 * Pv / Math.max(P - Pv, 1e-6); }
+function PvFromOmega(w, P) { return (w * P) / (0.622 + w); }
+function enthalpy(T_C, w) { return 1.005 * T_C + w * (2500.9 + 1.88 * T_C); }
+function specVol(T_C, Pv, P) { return Ra * (T_C + 273.15) / Math.max(P - Pv, 1e-6); }
+
+
+function omegaFromTdbTwb(Tdb, Twb, P) {
+  const Ps_wb = Psat_kPa(Twb);
+  const ws_wb = omegaFromPv(Ps_wb, P);
+  const hf_wb = Twb >= 0 ? 4.186 * Twb : -333.4 + 2.1 * Twb;
+  const hfg_wb = (2500.9 + 1.88 * Twb) - hf_wb;
+  return (ws_wb * hfg_wb - 1.005 * (Tdb - Twb)) / ((2500.9 + 1.88 * Tdb) - hf_wb);
+}
+
+
+function findTwb(Tdb, w, P) {
+  let lo = -30.0, hi = Tdb;
+  for (let i = 0; i < 60; i++) {
+    const mid = 0.5 * (lo + hi);
+    if (omegaFromTdbTwb(Tdb, mid, P) < w) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+
+function computeFullState(Tdb, w, P) {
+  if (isNaN(Tdb) || isNaN(w) || w < 0) throw new Error("Invalid physical state (ω < 0).");
+  const Psat = Psat_kPa(Tdb);
+  const wSat = omegaFromPv(Psat, P);
+  if (w > wSat * 1.002) {
+    throw new Error(`Impossible state: ω (${(w*1000).toFixed(2)} g/kg) exceeds saturation ω_sat (${(wSat*1000).toFixed(2)} g/kg) at ${Tdb.toFixed(1)}°C.`);
+  }
+  const wClamped = Math.min(w, wSat);
+  const Pv = PvFromOmega(wClamped, P);
+  const RH = Math.min(100, Math.max(0, (Pv / Psat) * 100));
+  const mu = Math.min(100, (wClamped / wSat) * 100);
+  const Tdp = Pv > 0.005 ? Tsat_C(Pv) : -40;
+  const Twb = findTwb(Tdb, wClamped, P);
+  const h = enthalpy(Tdb, wClamped);
+  const v = specVol(Tdb, Pv, P);
+  const rho_a = 1 / v;
+  const rho_v = Pv / (Rv * (Tdb + 273.15));
+  const cpm = 1.005 + 1.88 * wClamped;
+  return { Tdb, Twb, Tdp, w: wClamped, wSat, RH, mu, Pv, Psat, h, v, rho_a, rho_v, cpm, P };
+}
+
+
+function solveFromPair(pair, v1, v2, P) {
+  if (pair === "Tdb_w") {
+    return computeFullState(v1, v2 / 1000.0, P);
+  } else if (pair === "Tdb_RH") {
+    if (v2 < 0 || v2 > 100) throw new Error("RH must be between 0% and 100%.");
+    const Pv = (v2 / 100.0) * Psat_kPa(v1);
+    return computeFullState(v1, omegaFromPv(Pv, P), P);
+  } else if (pair === "Tdb_Twb") {
+    if (v2 > v1 + 0.01) throw new Error("Wet-bulb temperature (Twb) cannot exceed Dry-bulb temperature (Tdb).");
+    const w = omegaFromTdbTwb(v1, v2, P);
+    if (w < 0) throw new Error("Impossible (Tdb, Twb) combination resulting in negative humidity.");
+    return computeFullState(v1, w, P);
+  } else if (pair === "Tdb_Tdp") {
+    if (v2 > v1 + 0.01) throw new Error("Dew-point temperature (Tdp) cannot exceed Dry-bulb temperature (Tdb).");
+    const Pv = Psat_kPa(v2);
+    return computeFullState(v1, omegaFromPv(Pv, P), P);
+  } else if (pair === "Tdb_h") {
+    const w = (v2 - 1.005 * v1) / (2500.9 + 1.88 * v1);
+    if (w < 0) throw new Error("Enthalpy is too low for the specified Dry-bulb temperature.");
+    return computeFullState(v1, w, P);
+  } else if (pair === "Twb_RH") {
+    if (v2 <= 0 || v2 > 100) throw new Error("RH must be between 0.1% and 100%.");
+    let lo = v1, hi = 70.0;
+    for (let i = 0; i < 60; i++) {
+      const mid = 0.5 * (lo + hi);
+      const wMid = omegaFromPv((v2 / 100.0) * Psat_kPa(mid), P);
+      if (findTwb(mid, wMid, P) < v1) lo = mid; else hi = mid;
+    }
+    const Tdb = 0.5 * (lo + hi);
+    return computeFullState(Tdb, omegaFromPv((v2 / 100.0) * Psat_kPa(Tdb), P), P);
+  } else if (pair === "h_w") {
+    const w = v2 / 1000.0;
+    const Tdb = (v1 - 2500.9 * w) / (1.005 + 1.88 * w);
+    return computeFullState(Tdb, w, P);
+  }
+  throw new Error("Unknown input pair.");
+}
+
+
+// =========================================================================
+// 2. CARRIER SI PSYCHROMETRIC CHART VECTOR RENDERER (SVG)
+// =========================================================================
+const CHART = {
+  Tmin: -10, Tmax: 55,
+  Wmin: 0, Wmax: 33, // g/kg
+  padL: 165, padR: 115, padT: 58, padB: 58,
+  W: 1160, H: 660
+};
+
+
+function tx(T) {
+  return CHART.padL + ((T - CHART.Tmin) / (CHART.Tmax - CHART.Tmin)) * (CHART.W - CHART.padL - CHART.padR);
+}
+function ty(w_g) {
+  return (CHART.H - CHART.padB) - ((w_g - CHART.Wmin) / (CHART.Wmax - CHART.Wmin)) * (CHART.H - CHART.padT - CHART.padB);
+}
+function invT(px) {
+  return CHART.Tmin + ((px - CHART.padL) / (CHART.W - CHART.padL - CHART.padR)) * (CHART.Tmax - CHART.Tmin);
+}
+function invW(py) {
+  return CHART.Wmin + (((CHART.H - CHART.padB) - py) / (CHART.H - CHART.padT - CHART.padB)) * (CHART.Wmax - CHART.Wmin);
+}
+
+
+let appState = {
+  P: 101.325,
+  lang: "ar",
+  theme: "light",
+  currentState: null,
+  activeRay: "all",
+  processStates: [],
+  processArrows: [],
+  zoom: 1,
+  panX: 0,
+  panY: 0,
+  quizState: null,
+  quizRevealed: false
+};
+
+
+function svgEl(tag, attrs = {}, text = null) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== null) el.textContent = text;
+  return el;
+}
+
+
+function renderChart() {
+  const svg = document.getElementById("psychroSvg");
+  svg.innerHTML = "";
+  const P = appState.P;
+  const showRH = document.getElementById("chkRH").checked;
+  const showWB = document.getElementById("chkWB").checked;
+  const showVol = document.getElementById("chkVol").checked;
+  const showRays = document.getElementById("chkRays").checked;
+
+
+  // Apply zoom/pan viewBox
+  const vw = CHART.W / appState.zoom;
+  const vh = CHART.H / appState.zoom;
+  const vx = Math.max(-100, Math.min(CHART.W - vw + 100, appState.panX));
+  const vy = Math.max(-80, Math.min(CHART.H - vh + 80, appState.panY));
+  svg.setAttribute("viewBox", `${vx} ${vy} ${vw} ${vh}`);
+
+
+  // Clip path inside saturation curve & axes
+  const defs = svgEl("defs");
+  const clip = svgEl("clipPath", { id: "chartClip" });
+  let clipPts = [];
+  for (let T = CHART.Tmin; T <= CHART.Tmax; T += 0.5) {
+    const ws = Math.min(CHART.Wmax, omegaFromPv(Psat_kPa(T), P) * 1000);
+    clipPts.push(`${tx(T).toFixed(1)},${ty(ws).toFixed(1)}`);
+  }
+  clipPts.push(`${tx(CHART.Tmax)},${ty(CHART.Wmin)}`);
+  clipPts.push(`${tx(CHART.Tmin)},${ty(CHART.Wmin)}`);
+  clip.appendChild(svgEl("polygon", { points: clipPts.join(" ") }));
+  defs.appendChild(clip);
+
+
+  // Arrowhead marker for processes
+  const marker = svgEl("marker", { id: "arrowHead", markerWidth: "9", markerHeight: "9", refX: "7", refY: "3.5", orient: "auto" });
+  marker.appendChild(svgEl("polygon", { points: "0 0, 8 3.5, 0 7", fill: "var(--chart-process)" }));
+  defs.appendChild(marker);
+  svg.appendChild(defs);
+
+
+  const gGrid = svgEl("g", { "clip-path": "url(#chartClip)" });
+
+
+  // Vertical Dry Bulb lines (every 1°C minor, 5°C major)
+  for (let T = CHART.Tmin; T <= CHART.Tmax; T += 1) {
+    const isMaj = (T % 5 === 0);
+    gGrid.appendChild(svgEl("line", {
+      x1: tx(T), y1: ty(CHART.Wmin), x2: tx(T), y2: ty(CHART.Wmax),
+      stroke: isMaj ? "var(--chart-grid-major)" : "var(--chart-grid-minor)",
+      "stroke-width": isMaj ? 1 : 0.55
+    }));
+  }
+
+
+  // Horizontal Moisture Content lines (every 1 g/kg)
+  for (let w = 0; w <= CHART.Wmax; w += 1) {
+    const isMaj = (w % 5 === 0);
+    gGrid.appendChild(svgEl("line", {
+      x1: tx(CHART.Tmin), y1: ty(w), x2: tx(CHART.Tmax), y2: ty(w),
+      stroke: isMaj ? "var(--chart-grid-major)" : "var(--chart-grid-minor)",
+      "stroke-width": isMaj ? 1 : 0.55
+    }));
+  }
+
+
+  // Relative Humidity Curves (10% to 90%)
+  if (showRH) {
+    for (let rh = 10; rh <= 90; rh += 10) {
+      let d = "";
+      let labelPos = null;
+      for (let T = CHART.Tmin; T <= CHART.Tmax; T += 0.5) {
+        const w_g = omegaFromPv((rh / 100) * Psat_kPa(T), P) * 1000;
+        if (w_g <= CHART.Wmax + 1) {
+          d += (d === "" ? "M" : "L") + `${tx(T).toFixed(1)},${ty(w_g).toFixed(1)} `;
+          if (Math.abs(T - (rh <= 30 ? 44 : rh <= 60 ? 35 : 29)) < 0.3 && w_g < CHART.Wmax - 2) {
+            labelPos = { x: tx(T), y: ty(w_g) };
+          }
+        }
+      }
+      gGrid.appendChild(svgEl("path", {
+        d, fill: "none", stroke: "var(--chart-rh)",
+        "stroke-width": (rh === 50 ? 1.5 : 1.0), opacity: "0.85"
+      }));
+      if (labelPos) {
+        gGrid.appendChild(svgEl("text", {
+          x: labelPos.x, y: labelPos.y - 4, fill: "var(--chart-rh)",
+          "font-size": "10", "font-weight": "700", "text-anchor": "middle"
+        }, `${rh}%`));
+      }
+    }
+  }
+
+
+  // Constant Wet Bulb & Constant Enthalpy Lines
+  if (showWB) {
+    for (let hVal = 0; hVal <= 145; hVal += 5) {
+      const T0 = hVal / 1.005;
+      const T33 = (hVal - 2500.9 * (CHART.Wmax / 1000)) / (1.005 + 1.88 * (CHART.Wmax / 1000));
+      const isMaj = (hVal % 10 === 0);
+      gGrid.appendChild(svgEl("line", {
+        x1: tx(T0), y1: ty(0), x2: tx(T33), y2: ty(CHART.Wmax),
+        stroke: "var(--chart-wb)", "stroke-width": isMaj ? 0.95 : 0.45,
+        opacity: isMaj ? "0.75" : "0.45"
+      }));
+    }
+  }
+
+
+  // Specific Volume Lines (0.75 to 0.95 m3/kg)
+  if (showVol) {
+    for (let vol = 0.75; vol <= 0.96; vol += 0.05) {
+      let d = "";
+      let lbl = null;
+      for (let w = 0; w <= CHART.Wmax; w += 1) {
+        const Pv = PvFromOmega(w / 1000, P);
+        const T_C = (vol * (P - Pv) / Ra) - 273.15;
+        if (T_C >= CHART.Tmin - 2 && T_C <= CHART.Tmax + 2) {
+          d += (d === "" ? "M" : "L") + `${tx(T_C).toFixed(1)},${ty(w).toFixed(1)} `;
+          if (w === 2) lbl = { x: tx(T_C), y: ty(w) };
+        }
+      }
+      if (d) {
+        gGrid.appendChild(svgEl("path", {
+          d, fill: "none", stroke: "var(--chart-vol)",
+          "stroke-width": 1.15, "stroke-dasharray": "6,3", opacity: "0.85"
+        }));
+        if (lbl) {
+          gGrid.appendChild(svgEl("text", {
+            x: lbl.x + 12, y: lbl.y - 6, fill: "var(--chart-vol)",
+            "font-size": "10", "font-weight": "700"
+          }, `${vol.toFixed(2)} m³/kg`));
+        }
+      }
+    }
+  }
+
+
+  svg.appendChild(gGrid);
+
+
+  // Outer Frame: Bottom Axis (DBT), Right Axis (Moisture Content), Saturation Curve
+  const gAxes = svgEl("g");
+
+
+  // Bottom axis
+  gAxes.appendChild(svgEl("line", { x1: tx(CHART.Tmin), y1: ty(0), x2: tx(CHART.Tmax), y2: ty(0), stroke: "var(--chart-sat)", "stroke-width": 1.8 }));
+  for (let T = CHART.Tmin; T <= CHART.Tmax; T += 5) {
+    gAxes.appendChild(svgEl("line", { x1: tx(T), y1: ty(0), x2: tx(T), y2: ty(0) + 6, stroke: "var(--chart-sat)", "stroke-width": 1.4 }));
+    gAxes.appendChild(svgEl("text", {
+      x: tx(T), y: ty(0) + 20, fill: "var(--chart-axis-text)",
+      "font-size": "11", "font-weight": "700", "text-anchor": "middle"
+    }, `${T}`));
+  }
+  gAxes.appendChild(svgEl("text", {
+    x: (tx(CHART.Tmin) + tx(CHART.Tmax)) / 2, y: CHART.H - 14,
+    fill: "var(--chart-axis-text)", "font-size": "12", "font-weight": "800", "text-anchor": "middle"
+  }, "Dry Bulb Temperature — °C"));
+
+
+  // Right axis (Moisture Content g/kg)
+  gAxes.appendChild(svgEl("line", { x1: tx(CHART.Tmax), y1: ty(0), x2: tx(CHART.Tmax), y2: ty(CHART.Wmax), stroke: "var(--chart-sat)", "stroke-width": 1.8 }));
+  for (let w = 0; w <= CHART.Wmax; w += 2) {
+    gAxes.appendChild(svgEl("line", { x1: tx(CHART.Tmax), y1: ty(w), x2: tx(CHART.Tmax) + 5, y2: ty(w), stroke: "var(--chart-sat)", "stroke-width": 1.2 }));
+    gAxes.appendChild(svgEl("text", {
+      x: tx(CHART.Tmax) + 10, y: ty(w) + 4, fill: "var(--chart-axis-text)",
+      "font-size": "10.5", "font-weight": "700", "text-anchor": "start"
+    }, `${w}`));
+  }
+  gAxes.appendChild(svgEl("text", {
+    x: tx(CHART.Tmax) + 48, y: (ty(0) + ty(CHART.Wmax)) / 2,
+    fill: "var(--chart-axis-text)", "font-size": "11.5", "font-weight": "800", "text-anchor": "middle",
+    transform: `rotate(-90 ${tx(CHART.Tmax) + 48} ${(ty(0) + ty(CHART.Wmax)) / 2})`
+  }, "Moisture Content — g/kg Dry Air"));
+
+
+  // Right-most SHF Scale (0.36 to 1.00) & Alignment Circle (24°C, 50% RH)
+  const shfX = tx(CHART.Tmax) + 74;
+  gAxes.appendChild(svgEl("line", { x1: shfX, y1: ty(CHART.Wmax), x2: shfX, y2: ty(8), stroke: "var(--chart-axis-text)", "stroke-width": 1.2 }));
+  [1.00, 0.90, 0.80, 0.70, 0.60, 0.50, 0.40].forEach(shf => {
+    const frac = (shf - 0.36) / (1.0 - 0.36);
+    const yPos = ty(CHART.Wmax) + frac * (ty(8) - ty(CHART.Wmax));
+    gAxes.appendChild(svgEl("line", { x1: shfX - 4, y1: yPos, x2: shfX + 4, y2: yPos, stroke: "var(--chart-axis-text)", "stroke-width": 1.1 }));
+    gAxes.appendChild(svgEl("text", { x: shfX + 8, y: yPos + 3.5, fill: "var(--chart-axis-text)", "font-size": "9.5", "font-weight": "700" }, shf.toFixed(2)));
+  });
+  gAxes.appendChild(svgEl("text", {
+    x: shfX + 32, y: (ty(CHART.Wmax) + ty(8)) / 2, fill: "var(--chart-axis-text)",
+    "font-size": "10", "font-weight": "700", "text-anchor": "middle",
+    transform: `rotate(-90 ${shfX + 32} ${(ty(CHART.Wmax) + ty(8)) / 2})`
+  }, "Sensible Heat Factor (SHF)"));
+
+
+  // Alignment circle at 24°C, 50% RH
+  const alignW = omegaFromPv(0.5 * Psat_kPa(24), P) * 1000;
+  gAxes.appendChild(svgEl("circle", { cx: tx(24), cy: ty(alignW), r: 5.5, fill: "none", stroke: "var(--chart-sat)", "stroke-width": 1.4 }));
+  gAxes.appendChild(svgEl("circle", { cx: tx(24), cy: ty(alignW), r: 1.8, fill: "var(--chart-sat)" }));
+
+
+  // Saturation Curve (100% RH) + Top Horizontal Cap at 33 g/kg
+  let satPath = "";
+  let topCapStart = null;
+  for (let T = CHART.Tmin; T <= CHART.Tmax; T += 0.25) {
+    const ws = omegaFromPv(Psat_kPa(T), P) * 1000;
+    if (ws <= CHART.Wmax) {
+      satPath += (satPath === "" ? "M" : "L") + `${tx(T).toFixed(1)},${ty(ws).toFixed(1)} `;
+      topCapStart = T;
+    }
+  }
+  gAxes.appendChild(svgEl("path", { d: satPath, fill: "none", stroke: "var(--chart-sat)", "stroke-width": 2.4 }));
+  if (topCapStart !== null) {
+    gAxes.appendChild(svgEl("line", { x1: tx(topCapStart), y1: ty(CHART.Wmax), x2: tx(CHART.Tmax), y2: ty(CHART.Wmax), stroke: "var(--chart-sat)", "stroke-width": 1.8 }));
+  }
+
+
+  // Wet-Bulb / Saturation Temp Labels along Saturation Curve + Outer Angled Enthalpy Ruler
+  for (let Ts = -5; Ts <= 33; Ts += 5) {
+    const ws = omegaFromPv(Psat_kPa(Ts), P) * 1000;
+    if (ws <= CHART.Wmax) {
+      gAxes.appendChild(svgEl("circle", { cx: tx(Ts), cy: ty(ws), r: 2.5, fill: "var(--chart-sat)" }));
+      gAxes.appendChild(svgEl("text", {
+        x: tx(Ts) - 10, y: ty(ws) - 4, fill: "var(--chart-sat)",
+        "font-size": "10", "font-weight": "800", "text-anchor": "end"
+      }, `${Ts}°`));
+    }
+  }
+
+
+  // Outer Enthalpy Ruler Scale (0 to 130 kJ/kg along a line shifted up-left from saturation curve)
+  if (showWB) {
+    const rulerOffsetX = -52, rulerOffsetY = -28;
+    let rulerPts = [];
+    for (let hVal = 0; hVal <= 125; hVal += 5) {
+      // Find saturation point for this hVal
+      let lo = -10, hi = 35;
+      for (let i = 0; i < 35; i++) {
+        const m = 0.5 * (lo + hi);
+        if (enthalpy(m, omegaFromPv(Psat_kPa(m), P)) < hVal) lo = m; else hi = m;
+      }
+      const Ts = 0.5 * (lo + hi);
+      const ws = omegaFromPv(Psat_kPa(Ts), P) * 1000;
+      if (ws <= CHART.Wmax && Ts >= CHART.Tmin) {
+        // Project along constant enthalpy slope
+        const sx = tx(Ts), sy = ty(ws);
+        const rx = sx + rulerOffsetX, ry = sy + rulerOffsetY;
+        rulerPts.push({ hVal, sx, sy, rx, ry });
+      }
+    }
+    if (rulerPts.length > 1) {
+      const rPath = rulerPts.map((p, i) => `${i === 0 ? "M" : "L"}${p.rx.toFixed(1)},${p.ry.toFixed(1)}`).join(" ");
+      gAxes.appendChild(svgEl("path", { d: rPath, fill: "none", stroke: "var(--chart-h)", "stroke-width": 1.6 }));
+      rulerPts.forEach(p => {
+        const isMaj = (p.hVal % 10 === 0);
+        gAxes.appendChild(svgEl("line", {
+          x1: p.sx, y1: p.sy, x2: p.rx, y2: p.ry,
+          stroke: "var(--chart-h)", "stroke-width": isMaj ? 0.9 : 0.45,
+          "stroke-dasharray": isMaj ? "none" : "2,2", opacity: "0.7"
+        }));
+        if (isMaj) {
+          gAxes.appendChild(svgEl("text", {
+            x: p.rx - 7, y: p.ry + 3, fill: "var(--chart-h)",
+            "font-size": "10", "font-weight": "800", "text-anchor": "end"
+          }, `${p.hVal}`));
+        }
+      });
+      const midR = rulerPts[Math.floor(rulerPts.length * 0.55)];
+      gAxes.appendChild(svgEl("text", {
+        x: midR.rx - 38, y: midR.ry - 10, fill: "var(--chart-h)",
+        "font-size": "11", "font-weight": "800", "text-anchor": "middle",
+        transform: `rotate(-50 ${midR.rx - 38} ${midR.ry - 10})`
+      }, "Enthalpy — kJ/kg Dry Air"));
+    }
+  }
+
+
+  // Barometric pressure badge on chart
+  gAxes.appendChild(svgEl("text", {
+    x: 24, y: 28, fill: "var(--chart-sat)", "font-size": "12", "font-weight": "800"
+  }, `CARRIER SI CHART | P = ${P.toFixed(3)} kPa`));
+
+
+  svg.appendChild(gAxes);
+
+
+  // =========================================================================
+  // 3. PLOT ACTIVE POINT + PROJECTION RAYS
+  // =========================================================================
+  const gOverlay = svgEl("g");
+
+
+  if (appState.currentState && appState.processStates.length === 0) {
+    const st = appState.currentState;
+    const px = tx(st.Tdb), py = ty(st.w * 1000);
+    const ray = appState.activeRay;
+
+
+    if (showRays) {
+      // 1) Tdb vertical drop
+      if (ray === "all" || ray === "Tdb") {
+        gOverlay.appendChild(svgEl("line", {
+          x1: px, y1: py, x2: px, y2: ty(0),
+          stroke: "#dc2626", "stroke-width": ray === "Tdb" ? 2.6 : 1.6, "stroke-dasharray": "5,4"
+        }));
+        gOverlay.appendChild(svgEl("rect", { x: px - 26, y: ty(0) + 4, width: 52, height: 18, rx: 4, fill: "#dc2626" }));
+        gOverlay.appendChild(svgEl("text", { x: px, y: ty(0) + 16.5, fill: "#fff", "font-size": "10", "font-weight": "800", "text-anchor": "middle" }, `${st.Tdb.toFixed(1)}°C`));
+      }
+      // 2) Omega horizontal right
+      if (ray === "all" || ray === "w") {
+        gOverlay.appendChild(svgEl("line", {
+          x1: px, y1: py, x2: tx(CHART.Tmax), y2: py,
+          stroke: "#0284c7", "stroke-width": ray === "w" ? 2.6 : 1.6, "stroke-dasharray": "5,4"
+        }));
+        gOverlay.appendChild(svgEl("rect", { x: tx(CHART.Tmax) + 2, y: py - 9, width: 46, height: 18, rx: 4, fill: "#0284c7" }));
+        gOverlay.appendChild(svgEl("text", { x: tx(CHART.Tmax) + 25, y: py + 3.5, fill: "#fff", "font-size": "10", "font-weight": "800", "text-anchor": "middle" }, `${(st.w*1000).toFixed(2)}`));
+      }
+      // 3) Dew point horizontal left to saturation curve
+      if (ray === "all" || ray === "Tdp") {
+        const dpX = tx(Math.max(CHART.Tmin, st.Tdp));
+        gOverlay.appendChild(svgEl("line", {
+          x1: px, y1: py, x2: dpX, y2: py,
+          stroke: "#059669", "stroke-width": ray === "Tdp" ? 2.6 : 1.5, "stroke-dasharray": "4,3"
+        }));
+        gOverlay.appendChild(svgEl("circle", { cx: dpX, cy: py, r: 4.5, fill: "#059669" }));
+        gOverlay.appendChild(svgEl("text", { x: dpX - 8, y: py + 3, fill: "#059669", "font-size": "10.5", "font-weight": "800", "text-anchor": "end" }, `Tdp ${st.Tdp.toFixed(1)}°C`));
+      }
+      // 4) Wet bulb & Enthalpy diagonal up-left
+      if (ray === "all" || ray === "Twb" || ray === "h") {
+        const wbWs = omegaFromPv(Psat_kPa(st.Twb), P) * 1000;
+        const wbX = tx(st.Twb), wbY = ty(Math.min(CHART.Wmax, wbWs));
+        const extX = wbX - 52, extY = wbY - 28;
+        gOverlay.appendChild(svgEl("line", {
+          x1: px, y1: py, x2: ray === "Twb" ? wbX : extX, y2: ray === "Twb" ? wbY : extY,
+          stroke: "#9e2a4b", "stroke-width": (ray === "Twb" || ray === "h") ? 2.6 : 1.6, "stroke-dasharray": "6,3"
+        }));
+        gOverlay.appendChild(svgEl("circle", { cx: wbX, cy: wbY, r: 4.5, fill: "#9e2a4b" }));
+        gOverlay.appendChild(svgEl("text", { x: extX - 6, y: extY - 2, fill: "#9e2a4b", "font-size": "10.5", "font-weight": "800", "text-anchor": "end" }, `h=${st.h.toFixed(1)} | Twb=${st.Twb.toFixed(1)}°C`));
+      }
+    }
+
+
+    // Main Point Glow
+    gOverlay.appendChild(svgEl("circle", { cx: px, cy: py, r: 11, fill: "var(--chart-point)", opacity: "0.22" }));
+    gOverlay.appendChild(svgEl("circle", { cx: px, cy: py, r: 5.5, fill: "var(--chart-point)", stroke: "#fff", "stroke-width": 2 }));
+  }
+
+
+  // =========================================================================
+  // 4. PLOT MULTI-STATE HVAC PROCESS PATHS
+  // =========================================================================
+  if (appState.processStates.length > 0) {
+    appState.processArrows.forEach(arr => {
+      const a = appState.processStates[arr.from];
+      const b = appState.processStates[arr.to];
+      if (!a || !b) return;
+      gOverlay.appendChild(svgEl("line", {
+        x1: tx(a.Tdb), y1: ty(a.w * 1000), x2: tx(b.Tdb), y2: ty(b.w * 1000),
+        stroke: arr.dashed ? "var(--text-muted)" : "var(--chart-process)",
+        "stroke-width": arr.dashed ? 1.8 : 3.2,
+        "stroke-dasharray": arr.dashed ? "6,4" : "none",
+        "marker-end": arr.dashed ? "" : "url(#arrowHead)"
+      }));
+    });
+
+
+    appState.processStates.forEach((st, idx) => {
+      const px = tx(st.Tdb), py = ty(st.w * 1000);
+      gOverlay.appendChild(svgEl("circle", { cx: px, cy: py, r: 6.5, fill: "var(--chart-point)", stroke: "#fff", "stroke-width": 2 }));
+      gOverlay.appendChild(svgEl("rect", { x: px + 8, y: py - 18, width: 52, height: 18, rx: 4, fill: "var(--chart-sat)" }));
+      gOverlay.appendChild(svgEl("text", { x: px + 34, y: py - 5.5, fill: "#fff", "font-size": "10", "font-weight": "800", "text-anchor": "middle" }, st.label || `State ${idx+1}`));
+    });
+  }
+
+
+  svg.appendChild(gOverlay);
+}
+
+
+// =========================================================================
+// 5. STATE POINT UI RENDERING (NUMBERS & STEP-BY-STEP MATH)
+// =========================================================================
+function updateStateUI(st) {
+  appState.currentState = st;
+  appState.processStates = [];
+  appState.processArrows = [];
+  renderChart();
+
+
+  const cards = [
+    { key: "Tdb", ar: "درجة الحرارة الجافة (Tdb)", en: "Dry Bulb Temp (Tdb)", val: `${st.Tdb.toFixed(2)} °C`, sub: `${(st.Tdb + 273.15).toFixed(2)} K` },
+    { key: "Twb", ar: "درجة الحرارة الرطبة (Twb)", en: "Wet Bulb Temp (Twb)", val: `${st.Twb.toFixed(2)} °C`, sub: "Thermodynamic WBT" },
+    { key: "Tdp", ar: "درجة حرارة الندى (Tdp)", en: "Dew Point Temp (Tdp)", val: `${st.Tdp.toFixed(2)} °C`, sub: "Tsat @ Pv" },
+    { key: "w",   ar: "الرطوبة النوعية (ω)", en: "Humidity Ratio (ω)", val: `${(st.w * 1000).toFixed(3)} g/kg`, sub: `${st.w.toFixed(6)} kg/kg d.a.` },
+    { key: "RH",  ar: "الرطوبة النسبية (RH)", en: "Relative Humidity (φ)", val: `${st.RH.toFixed(2)} %`, sub: `μ = ${st.mu.toFixed(2)} % (Deg. Sat.)` },
+    { key: "h",   ar: "الإنثالبي النوعي (h)", en: "Specific Enthalpy (h)", val: `${st.h.toFixed(2)} kJ/kg`, sub: "per kg dry air" },
+    { key: "v",   ar: "الحجم النوعي (v)", en: "Specific Volume (v)", val: `${st.v.toFixed(4)} m³/kg`, sub: `ρ_a = ${st.rho_a.toFixed(4)} kg/m³` },
+    { key: "Pv",  ar: "الضغط الجزئي للبخار (Pv)", en: "Vapor Partial Press (Pv)", val: `${st.Pv.toFixed(4)} kPa`, sub: `${(st.Pv/100).toFixed(5)} bar` },
+    { key: "Psat",ar: "ضغط التشبع (Psat)", en: "Saturation Press (Psat)", val: `${st.Psat.toFixed(4)} kPa`, sub: `ω_sat = ${(st.wSat*1000).toFixed(2)} g/kg` },
+    { key: "rho", ar: "كثافة البخار (ρv)", en: "Vapor Density (ρv)", val: `${st.rho_v.toFixed(5)} kg/m³`, sub: `Cpm = ${st.cpm.toFixed(4)} kJ/kg·K` }
+  ];
+
+
+  const grid = document.getElementById("propsGrid");
+  grid.innerHTML = "";
+  cards.forEach(c => {
+    const div = document.createElement("div");
+    div.className = "prop-card" + (appState.activeRay === c.key ? " highlight" : "");
+    div.innerHTML = `
+      <div class="prop-label">${appState.lang === "ar" ? c.ar : c.en}</div>
+      <div class="prop-val mono">${c.val}</div>
+      <div class="prop-sub mono">${c.sub}</div>
+    `;
+    div.onclick = () => {
+      appState.activeRay = (appState.activeRay === c.key ? "all" : c.key);
+      updateStateUI(st);
+    };
+    grid.appendChild(div);
+  });
+
+
+  // Step-by-step math equations
+  const mathDiv = document.getElementById("stateMathSteps");
+  mathDiv.innerHTML = `
+    <div class="math-box">
+      <h4>1. Saturation & Partial Vapor Pressure</h4>
+      <div class="math-eq">P_sat(${st.Tdb.toFixed(2)}°C) = ${st.Psat.toFixed(4)} kPa\nP_v = φ × P_sat = ${(st.RH/100).toFixed(4)} × ${st.Psat.toFixed(4)} = ${st.Pv.toFixed(4)} kPa\nP_a = P - P_v = ${st.P.toFixed(3)} - ${st.Pv.toFixed(4)} = ${(st.P - st.Pv).toFixed(4)} kPa</div>
+    </div>
+    <div class="math-box">
+      <h4>2. Specific Humidity (ω) & Degree of Saturation (μ)</h4>
+      <div class="math-eq">ω = 0.622 × P_v / (P - P_v)\nω = 0.622 × ${st.Pv.toFixed(4)} / ${(st.P - st.Pv).toFixed(4)} = ${st.w.toFixed(6)} kg/kg d.a.\nμ = ω / ω_sat = ${st.w.toFixed(5)} / ${st.wSat.toFixed(5)} = ${st.mu.toFixed(2)} %</div>
+    </div>
+    <div class="math-box">
+      <h4>3. Specific Enthalpy (Lecture 9 Formula)</h4>
+      <div class="math-eq">h = 1.005·T + ω·(2500.9 + 1.88·T)\nh = 1.005(${st.Tdb.toFixed(2)}) + ${st.w.toFixed(5)}×(2500.9 + 1.88×${st.Tdb.toFixed(2)})\nh = ${st.h.toFixed(2)} kJ/kg dry air</div>
+    </div>
+    <div class="math-box">
+      <h4>4. Specific Volume & Vapor Density</h4>
+      <div class="math-eq">v = R_a · T_K / (P - P_v)\nv = 0.287055 × ${(st.Tdb+273.15).toFixed(2)} / ${(st.P - st.Pv).toFixed(4)} = ${st.v.toFixed(4)} m³/kg d.a.\nρ_v = P_v / (R_v · T_K) = ${st.rho_v.toFixed(5)} kg/m³</div>
+    </div>
+  `;
+}
+
+
+// Pair labels update
+const pairLabels = {
+  Tdb_w: ["Dry Bulb Temp Tdb (°C)", "Humidity Ratio ω (g/kg)"],
+  Tdb_RH: ["Dry Bulb Temp Tdb (°C)", "Relative Humidity RH (%)"],
+  Tdb_Twb: ["Dry Bulb Temp Tdb (°C)", "Wet Bulb Temp Twb (°C)"],
+  Tdb_Tdp: ["Dry Bulb Temp Tdb (°C)", "Dew Point Temp Tdp (°C)"],
+  Tdb_h: ["Dry Bulb Temp Tdb (°C)", "Specific Enthalpy h (kJ/kg)"],
+  Twb_RH: ["Wet Bulb Temp Twb (°C)", "Relative Humidity RH (%)"],
+  h_w: ["Specific Enthalpy h (kJ/kg)", "Humidity Ratio ω (g/kg)"]
+};
+
+
+function updatePairLabels() {
+  const pair = document.getElementById("inputPair").value;
+  document.getElementById("lblVal1").textContent = pairLabels[pair][0];
+  document.getElementById("lblVal2").textContent = pairLabels[pair][1];
+}
+
+
+function solveStateFromInputs() {
+  const errEl = document.getElementById("stateError");
+  errEl.style.display = "none";
+  try {
+    const pair = document.getElementById("inputPair").value;
+    const v1 = parseFloat(document.getElementById("val1").value);
+    const v2 = parseFloat(document.getElementById("val2").value);
+    const st = solveFromPair(pair, v1, v2, appState.P);
+    updateStateUI(st);
+  } catch (e) {
+    errEl.textContent = "⚠️ " + e.message;
+    errEl.style.display = "block";
+  }
+}
+
+
+window.loadStatePreset = function(pair, v1, v2, P) {
+  appState.P = P;
+  document.getElementById("pressureInput").value = P;
+  document.getElementById("inputPair").value = pair;
+  updatePairLabels();
+  document.getElementById("val1").value = v1;
+  document.getElementById("val2").value = v2;
+  solveStateFromInputs();
+};
+
+
+// =========================================================================
+// 6. HVAC PROCESS SOLVER (ALL 6 PROCESSES + SHEET 4 PRESETS)
+// =========================================================================
+const procFields = {
+  sensible: [
+    { id: "p_T1", label: "Inlet Tdb1 (°C)", val: 35 },
+    { id: "p_RH1", label: "Inlet RH1 (%)", val: 50 },
+    { id: "p_T2", label: "Outlet Tdb2 (°C)", val: 25 },
+    { id: "p_V", label: "Air Flow Rate (m³/min)", val: 40 }
+  ],
+  coil_adp: [
+    { id: "p_T1", label: "Inlet Tdb1 (°C)", val: 35 },
+    { id: "p_RH1", label: "Inlet RH1 (%)", val: 50 },
+    { id: "p_ADP", label: "Coil ADP (°C)", val: 5 },
+    { id: "p_BF", label: "Bypass Factor (BF)", val: 0.15 },
+    { id: "p_ma", label: "Dry Air Mass Flow (kg/min)", val: 100 }
+  ],
+  washer: [
+    { id: "p_T1", label: "Inlet Tdb1 (°C)", val: 35 },
+    { id: "p_RH1", label: "Inlet RH1 (%)", val: 50 },
+    { id: "p_eff", label: "Humidifying Eff. η (%)", val: 85 }
+  ],
+  desiccant: [
+    { id: "p_T1", label: "Inlet Tdb1 (°C)", val: 21 },
+    { id: "p_RH1", label: "Inlet RH1 (%)", val: 100 },
+    { id: "p_RH2", label: "Post-Drier RH2 (%)", val: 20 },
+    { id: "p_T3", label: "Final Cooled Tdb3 (°C)", val: 21 }
+  ],
+  heat_humid: [
+    { id: "p_T1", label: "Outdoor Tdb1 (°C)", val: 10 },
+    { id: "p_RH1", label: "Outdoor RH1 (%)", val: 30 },
+    { id: "p_T2", label: "Heated Tdb2 (°C)", val: 22 },
+    { id: "p_T3", label: "Final Tdb3 (°C)", val: 25 },
+    { id: "p_RH3", label: "Final RH3 (%)", val: 60 },
+    { id: "p_V", label: "Volume Flow V1 (m³/min)", val: 45 }
+  ],
+  mixing: [
+    { id: "p_T1", label: "Stream 1 Tdb1 (°C)", val: 5 },
+    { id: "p_m1", label: "Stream 1 Flow (m³/min or kg/s)", val: 142 },
+    { id: "p_w1", label: "Stream 1 RH1(%) or -ω1(g/kg)", val: -2.0 },
+    { id: "p_T2", label: "Stream 2 Tdb2 (°C)", val: 24 },
+    { id: "p_m2", label: "Stream 2 Flow (m³/min or kg/s)", val: 425 },
+    { id: "p_RH2", label: "Stream 2 RH2 (%)", val: 50 },
+    { id: "p_unit", label: "Flow Basis (1=m³/min, 2=kg/s)", val: 1 }
+  ]
+};
+
+
+function renderProcInputs() {
+  const type = document.getElementById("procType").value;
+  const cont = document.getElementById("procInputsContainer");
+  cont.innerHTML = "";
+  procFields[type].forEach(f => {
+    const div = document.createElement("div");
+    div.className = "field";
+    div.innerHTML = `<label>${f.label}</label><input type="number" id="${f.id}" value="${f.val}" step="0.01" />`;
+    cont.appendChild(div);
+  });
+}
+
+
+function solveProcess() {
+  const err = document.getElementById("procError");
+  err.style.display = "none";
+  const P = appState.P;
+  const type = document.getElementById("procType").value;
+  const g = id => parseFloat(document.getElementById(id).value);
+
+
+  try {
+    let states = [], arrows = [], summary = [], steps = [];
+
+
+    if (type === "sensible") {
+      const s1 = solveFromPair("Tdb_RH", g("p_T1"), g("p_RH1"), P); s1.label = "1 (In)";
+      const s2 = computeFullState(g("p_T2"), s1.w, P); s2.label = "2 (Out)";
+      const V = g("p_V");
+      const ma_min = V / s1.v;
+      const Q_min = ma_min * (s2.h - s1.h);
+      const Q_kW = Q_min / 60;
+      states = [s1, s2]; arrows = [{ from: 0, to: 1 }];
+      summary = [
+        { k: "Outlet RH2", v: `${s2.RH.toFixed(2)} %`, s: `Tdb2 = ${s2.Tdb.toFixed(1)}°C` },
+        { k: "Dry Air Mass", v: `${ma_min.toFixed(3)} kg/min`, s: `${(ma_min/60).toFixed(4)} kg/s` },
+        { k: "Heat Transfer (kJ/min)", v: `${Math.abs(Q_min).toFixed(2)} kJ/min`, s: Q_min >= 0 ? "Sensible Heating" : "Sensible Cooling" },
+        { k: "Heat Rate (kW)", v: `${Math.abs(Q_kW).toFixed(2)} kW`, s: `Δh = ${(s2.h - s1.h).toFixed(2)} kJ/kg` }
+      ];
+      steps = [
+        { t: "1. Constant Specific Humidity", eq: `ω2 = ω1 = ${(s1.w*1000).toFixed(3)} g/kg\nPv2 = Pv1 = ${s1.Pv.toFixed(4)} kPa\nRH2 = Pv2 / Psat(${s2.Tdb}°C) = ${s2.RH.toFixed(2)} %` },
+        { t: "2. Mass Flow & Sensible Heat", eq: `m_a = V / v1 = ${V} / ${s1.v.toFixed(4)} = ${ma_min.toFixed(3)} kg/min\nQ = m_a × (h2 - h1) = ${ma_min.toFixed(3)} × (${s2.h.toFixed(2)} - ${s1.h.toFixed(2)}) = ${Q_min.toFixed(2)} kJ/min (${Q_kW.toFixed(2)} kW)` }
+      ];
+    } else if (type === "coil_adp") {
+      const s1 = solveFromPair("Tdb_RH", g("p_T1"), g("p_RH1"), P); s1.label = "1 (In)";
+      const sADP = solveFromPair("Tdb_RH", g("p_ADP"), 100, P); sADP.label = "ADP";
+      const BF = g("p_BF");
+      const T2 = sADP.Tdb + BF * (s1.Tdb - sADP.Tdb);
+      const w2 = sADP.w + BF * (s1.w - sADP.w);
+      const s2 = computeFullState(T2, w2, P); s2.label = "2 (Out)";
+      const ma_s = g("p_ma") / 60;
+      const Q_kW = ma_s * (s1.h - s2.h);
+      const Q_TR = Q_kW / 3.51685;
+      const mw_s = ma_s * (s1.w - s2.w);
+      states = [s1, s2, sADP];
+      arrows = [{ from: 0, to: 1 }, { from: 1, to: 2, dashed: true }];
+      summary = [
+        { k: "Outlet State 2", v: `${s2.Tdb.toFixed(2)} °C`, s: `RH2 = ${s2.RH.toFixed(2)} %, ω2 = ${(s2.w*1000).toFixed(2)} g/kg` },
+        { k: "Cooling Capacity (kW)", v: `${Q_kW.toFixed(2)} kW`, s: `m_a = ${ma_s.toFixed(3)} kg/s` },
+        { k: "Cooling Capacity (TR)", v: `${Q_TR.toFixed(2)} TR`, s: "1 TR = 3.517 kW" },
+        { k: "Condensate Rate", v: `${(mw_s*1000).toFixed(2)} g/s`, s: `${(mw_s*3600).toFixed(2)} kg/hr` }
+      ];
+      steps = [
+        { t: "1. Bypass Factor Equations", eq: `T2 = T_ADP + BF(T1 - T_ADP) = ${sADP.Tdb} + ${BF}(${s1.Tdb} - ${sADP.Tdb}) = ${T2.toFixed(2)} °C\nω2 = ω_ADP + BF(ω1 - ω_ADP) = ${(w2*1000).toFixed(3)} g/kg` },
+        { t: "2. Cooling Capacity in kW & TR", eq: `Q = m_a(h1 - h2) = ${ma_s.toFixed(4)} × (${s1.h.toFixed(2)} - ${s2.h.toFixed(2)}) = ${Q_kW.toFixed(2)} kW\nTR = ${Q_kW.toFixed(2)} / 3.517 = ${Q_TR.toFixed(2)} TR` }
+      ];
+    } else if (type === "washer") {
+      const s1 = solveFromPair("Tdb_RH", g("p_T1"), g("p_RH1"), P); s1.label = "1 (In)";
+      const sSat = solveFromPair("Tdb_RH", s1.Twb, 100, P); sSat.label = "C (Sat)";
+      const eta = g("p_eff") / 100;
+      const w2 = s1.w + eta * (sSat.w - s1.w);
+      const T2 = s1.Tdb - eta * (s1.Tdb - sSat.Tdb);
+      const s2 = computeFullState(T2, w2, P); s2.label = "2 (Out)";
+      states = [s1, s2, sSat];
+      arrows = [{ from: 0, to: 1 }, { from: 1, to: 2, dashed: true }];
+      summary = [
+        { k: "Final DBT (T2)", v: `${s2.Tdb.toFixed(2)} °C`, s: `Twb = ${s1.Twb.toFixed(2)} °C (const)` },
+        { k: "Final RH (RH2)", v: `${s2.RH.toFixed(2)} %`, s: `ω2 = ${(s2.w*1000).toFixed(2)} g/kg` },
+        { k: "Moisture Added", v: `${((s2.w - s1.w)*1000).toFixed(2)} g/kg`, s: `Efficiency η = ${(eta*100).toFixed(0)}%` }
+      ];
+      steps = [
+        { t: "1. Adiabatic Saturation (Constant WBT)", eq: `Twb = ${s1.Twb.toFixed(2)} °C → ω_C = ${(sSat.w*1000).toFixed(2)} g/kg\nω2 = ω1 + η(ω_C - ω1) = ${(w2*1000).toFixed(2)} g/kg` },
+        { t: "2. Outlet Temperature & RH", eq: `T2 = T1 - η(T1 - Twb) = ${s1.Tdb} - ${eta}(${s1.Tdb} - ${s1.Twb.toFixed(2)}) = ${T2.toFixed(2)} °C\nRH2 = ${s2.RH.toFixed(2)} %` }
+      ];
+    } else if (type === "desiccant") {
+      const s1 = solveFromPair("Tdb_RH", g("p_T1"), g("p_RH1"), P); s1.label = "1 (In)";
+      const RH2 = g("p_RH2");
+      let lo = s1.Tdb, hi = 70;
+      for (let i = 0; i < 60; i++) {
+        const m = 0.5 * (lo + hi);
+        const wm = omegaFromPv((RH2 / 100) * Psat_kPa(m), P);
+        if (enthalpy(m, wm) < s1.h) lo = m; else hi = m;
+      }
+      const T2 = 0.5 * (lo + hi);
+      const s2 = solveFromPair("Tdb_RH", T2, RH2, P); s2.label = "2 (Dried)";
+      const s3 = computeFullState(g("p_T3"), s2.w, P); s3.label = "3 (Cooled)";
+      states = [s1, s2, s3];
+      arrows = [{ from: 0, to: 1 }, { from: 1, to: 2 }];
+      summary = [
+        { k: "Post-Drier Temp (T2)", v: `${s2.Tdb.toFixed(2)} °C`, s: "h2 = h1 (const enthalpy)" },
+        { k: "Cooling Heat Rejected", v: `${(s2.h - s3.h).toFixed(2)} kJ/kg`, s: `h2=${s2.h.toFixed(1)} → h3=${s3.h.toFixed(1)}` },
+        { k: "Final RH3", v: `${s3.RH.toFixed(2)} %`, s: `Tdp2 = ${s2.Tdp.toFixed(2)} °C` },
+        { k: "Moisture Removed", v: `${((s1.w - s2.w)*1000).toFixed(2)} g/kg`, s: `${(s1.w - s2.w).toFixed(5)} kg/kg d.a.` }
+      ];
+      steps = [
+        { t: "1. Chemical Drying (h = const)", eq: `h1 = ${s1.h.toFixed(2)} kJ/kg → intersect RH2=${RH2}%\nT2 = ${s2.Tdb.toFixed(2)} °C, ω2 = ${(s2.w*1000).toFixed(2)} g/kg, Tdp2 = ${s2.Tdp.toFixed(2)} °C` },
+        { t: "2. Sensible Cooling (ω = const)", eq: `q_rej = h2 - h3 = ${s2.h.toFixed(2)} - ${s3.h.toFixed(2)} = ${(s2.h - s3.h).toFixed(2)} kJ/kg\nΔω = ω1 - ω2 = ${((s1.w - s2.w)*1000).toFixed(2)} g/kg` }
+      ];
+    } else if (type === "heat_humid") {
+      const s1 = solveFromPair("Tdb_RH", g("p_T1"), g("p_RH1"), P); s1.label = "1 (Out)";
+      const s2 = computeFullState(g("p_T2"), s1.w, P); s2.label = "2 (Heat)";
+      const s3 = solveFromPair("Tdb_RH", g("p_T3"), g("p_RH3"), P); s3.label = "3 (Final)";
+      const ma_min = g("p_V") / s1.v;
+      const ma_s = ma_min / 60;
+      const Qh_kW = ma_s * (s2.h - s1.h);
+      const ms_min = ma_min * (s3.w - s2.w);
+      states = [s1, s2, s3];
+      arrows = [{ from: 0, to: 1 }, { from: 1, to: 2 }];
+      summary = [
+        { k: "Dry Air Mass Flow", v: `${ma_min.toFixed(2)} kg/min`, s: `${ma_s.toFixed(4)} kg/s` },
+        { k: "Heating Rate (Qh)", v: `${Qh_kW.toFixed(2)} kW`, s: `${(Qh_kW*60).toFixed(1)} kJ/min` },
+        { k: "Steam Required (ms)", v: `${ms_min.toFixed(4)} kg/min`, s: `${(ms_min/60).toFixed(5)} kg/s` }
+      ];
+      steps = [
+        { t: "1. Heating Section (1 → 2)", eq: `m_a = ${g("p_V")} / ${s1.v.toFixed(4)} = ${ma_min.toFixed(2)} kg/min (${ma_s.toFixed(4)} kg/s)\nQ_h = m_a(h2 - h1) = ${ma_s.toFixed(4)} × (${s2.h.toFixed(2)} - ${s1.h.toFixed(2)}) = ${Qh_kW.toFixed(2)} kW` },
+        { t: "2. Humidifying Section (2 → 3)", eq: `m_s = m_a(ω3 - ω2) = ${ma_min.toFixed(2)} × (${s3.w.toFixed(5)} - ${s2.w.toFixed(5)}) = ${ms_min.toFixed(4)} kg/min` }
+      ];
+    } else if (type === "mixing") {
+      const w1OrRH = g("p_w1");
+      const s1 = w1OrRH < 0
+        ? solveFromPair("Tdb_w", g("p_T1"), Math.abs(w1OrRH), P)
+        : solveFromPair("Tdb_RH", g("p_T1"), w1OrRH, P);
+      s1.label = "1 (Str 1)";
+      const s2 = solveFromPair("Tdb_RH", g("p_T2"), g("p_RH2"), P); s2.label = "2 (Str 2)";
+      const isMass = Math.round(g("p_unit")) === 2;
+      const ma1 = isMass ? g("p_m1") : g("p_m1") / s1.v;
+      const ma2 = isMass ? g("p_m2") : g("p_m2") / s2.v;
+      const ma3 = ma1 + ma2;
+      const w3 = (ma1 * s1.w + ma2 * s2.w) / ma3;
+      const h3 = (ma1 * s1.h + ma2 * s2.h) / ma3;
+      const T3 = (h3 - 2500.9 * w3) / (1.005 + 1.88 * w3);
+      const s3 = computeFullState(T3, w3, P); s3.label = "3 (Mix)";
+      states = [s1, s2, s3];
+      arrows = [{ from: 0, to: 2 }, { from: 1, to: 2 }];
+      summary = [
+        { k: "Mixed Temp (T3)", v: `${s3.Tdb.toFixed(2)} °C`, s: `RH3 = ${s3.RH.toFixed(2)} %` },
+        { k: "Mixed Humidity (ω3)", v: `${(s3.w*1000).toFixed(3)} g/kg`, s: `${s3.w.toFixed(5)} kg/kg` },
+        { k: "Mixed Pv3", v: `${s3.Pv.toFixed(4)} kPa`, s: `${(s3.Pv/100).toFixed(5)} bar` },
+        { k: "Total Dry Air", v: `${ma3.toFixed(2)} ${isMass ? "kg/s" : "kg/min"}`, s: `h3 = ${s3.h.toFixed(2)} kJ/kg` }
+      ];
+      steps = [
+        { t: "1. Mass Balance (Water Vapor)", eq: `m_a1 = ${ma1.toFixed(2)}, m_a2 = ${ma2.toFixed(2)}, m_a3 = ${ma3.toFixed(2)}\nω3 = (m_a1·ω1 + m_a2·ω2) / m_a3 = ${w3.toFixed(5)} kg/kg d.a.` },
+        { t: "2. Energy Balance & Temperature", eq: `h3 = (m_a1·h1 + m_a2·h2) / m_a3 = ${h3.toFixed(2)} kJ/kg\nT3 = (h3 - 2500.9·ω3) / (1.005 + 1.88·ω3) = ${T3.toFixed(2)} °C\nPv3 = ω3·P / (0.622 + ω3) = ${s3.Pv.toFixed(4)} kPa` }
+      ];
+    }
+
+
+    appState.processStates = states;
+    appState.processArrows = arrows;
+    renderChart();
+
+
+    document.getElementById("procResultsCard").style.display = "block";
+    document.getElementById("procSummaryCards").innerHTML = summary.map(c => `
+      <div class="prop-card"><div class="prop-label">${c.k}</div><div class="prop-val mono">${c.v}</div><div class="prop-sub mono">${c.s}</div></div>
+    `).join("");
+
+
+    document.querySelector("#procStateTable tbody").innerHTML = states.map(s => `
+      <tr class="mono">
+        <td><strong>${s.label}</strong></td>
+        <td>${s.Tdb.toFixed(2)}</td><td>${s.Twb.toFixed(2)}</td><td>${s.Tdp.toFixed(2)}</td>
+        <td>${s.RH.toFixed(1)}%</td><td>${(s.w*1000).toFixed(2)}</td><td>${s.h.toFixed(2)}</td><td>${s.v.toFixed(4)}</td>
+      </tr>
+    `).join("");
+
+
+    document.getElementById("procMathSteps").innerHTML = steps.map(st => `
+      <div class="math-box"><h4>${st.t}</h4><div class="math-eq">${st.eq}</div></div>
+    `).join("");
+  } catch (e) {
+    err.textContent = "⚠️ " + e.message;
+    err.style.display = "block";
+  }
+}
+
+
+window.loadProcessPreset = function(code) {
+  const setP = p => { appState.P = p; document.getElementById("pressureInput").value = p; };
+  const setType = t => { document.getElementById("procType").value = t; renderProcInputs(); };
+  const setVals = obj => { for (const [k, v] of Object.entries(obj)) document.getElementById(k).value = v; };
+
+
+  if (code === "Q4") { setP(101.325); setType("sensible"); setVals({ p_T1: 35, p_RH1: 50, p_T2: 25, p_V: 40 }); }
+  else if (code === "Q5") { setP(101.325); setType("sensible"); setVals({ p_T1: 20, p_RH1: 75, p_T2: 30, p_V: 90 }); }
+  else if (code === "Q8") { setP(101.325); setType("washer"); setVals({ p_T1: 35, p_RH1: 50, p_eff: 85 }); }
+  else if (code === "Q10") { setP(101.325); setType("desiccant"); setVals({ p_T1: 21, p_RH1: 100, p_RH2: 20, p_T3: 21 }); }
+  else if (code === "Q11") { setP(100); setType("heat_humid"); setVals({ p_T1: 10, p_RH1: 30, p_T2: 22, p_T3: 25, p_RH3: 60, p_V: 45 }); }
+  else if (code === "Q12") { setP(101.325); setType("coil_adp"); setVals({ p_T1: 35, p_RH1: 50, p_ADP: 5, p_BF: 0.15, p_ma: 100 }); }
+  else if (code === "Q13") { setP(100); setType("mixing"); setVals({ p_T1: 5, p_m1: 142, p_w1: -2.0, p_T2: 24, p_m2: 425, p_RH2: 50, p_unit: 1 }); }
+  else if (code === "Q14") { setP(101.325); setType("mixing"); setVals({ p_T1: 30, p_m1: 3, p_w1: 30, p_T2: 20, p_m2: 2, p_RH2: 70, p_unit: 2 }); }
+  solveProcess();
+};
+
+
+// =========================================================================
+// 7. PRACTICE QUIZ MODE
+// =========================================================================
+function startNewQuiz() {
+  const Tdb = Math.round((15 + Math.random() * 25) * 2) / 2;
+  const RH = Math.round((25 + Math.random() * 60) / 5) * 5;
+  appState.quizState = solveFromPair("Tdb_RH", Tdb, RH, appState.P);
+  appState.quizRevealed = false;
+  document.getElementById("quizPrompt").textContent =
+    `🎯 Question: Air at P = ${appState.P} kPa has Tdb = ${Tdb}°C and RH = ${RH}%. Estimate ω (g/kg), h (kJ/kg), and Twb (°C) from the chart!`;
+  document.getElementById("qEstW").value = "";
+  document.getElementById("qEstH").value = "";
+  document.getElementById("qEstTwb").value = "";
+  document.getElementById("quizScore").style.display = "none";
+  appState.currentState = null;
+  appState.processStates = [];
+  renderChart();
+}
+
+
+function checkQuiz() {
+  const q = appState.quizState;
+  if (!q) return;
+  const eW = parseFloat(document.getElementById("qEstW").value);
+  const eH = parseFloat(document.getElementById("qEstH").value);
+  const eWb = parseFloat(document.getElementById("qEstTwb").value);
+  const errW = Math.abs(eW - q.w * 1000);
+  const errH = Math.abs(eH - q.h);
+  const errWb = Math.abs(eWb - q.Twb);
+  const score = Math.max(0, Math.round(100 - (errW * 12 + errH * 4 + errWb * 10)));
+  const box = document.getElementById("quizScore");
+  box.style.display = "block";
+  box.innerHTML = `Score: ${isNaN(score) ? 0 : score}/100 &nbsp;|&nbsp; Exact Answers: <span class="mono">ω = ${(q.w*1000).toFixed(2)} g/kg, h = ${q.h.toFixed(2)} kJ/kg, Twb = ${q.Twb.toFixed(2)} °C</span>`;
+  updateStateUI(q);
+}
+
+
+// =========================================================================
+// 8. INTERACTION: HOVER HUD, CLICK-TO-PLOT, ZOOM/PAN, THEME, LANG, EXPORT
+// =========================================================================
+const svgElNode = document.getElementById("psychroSvg");
+
+
+function svgCoordsFromEvent(e) {
+  const pt = svgElNode.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  const ctm = svgElNode.getScreenCTM();
+  return pt.matrixTransform(ctm.inverse());
+}
+
+
+svgElNode.addEventListener("mousemove", e => {
+  const p = svgCoordsFromEvent(e);
+  const T = invT(p.x);
+  const w_g = invW(p.y);
+  if (T >= CHART.Tmin && T <= CHART.Tmax && w_g >= 0 && w_g <= CHART.Wmax) {
+    const wSat = omegaFromPv(Psat_kPa(T), appState.P) * 1000;
+    if (w_g <= wSat) {
+      const st = computeFullState(T, w_g / 1000, appState.P);
+      document.getElementById("hudTitle").textContent = "Live Cursor Position";
+      document.getElementById("hudBody").textContent =
+        `Tdb: ${st.Tdb.toFixed(1)}°C | ω: ${(st.w*1000).toFixed(2)} g/kg | RH: ${st.RH.toFixed(1)}% | Twb: ${st.Twb.toFixed(1)}°C | h: ${st.h.toFixed(1)} kJ/kg`;
+    }
+  }
+});
+
+
+svgElNode.addEventListener("click", e => {
+  const p = svgCoordsFromEvent(e);
+  const T = invT(p.x);
+  const w_g = invW(p.y);
+  if (T >= CHART.Tmin && T <= CHART.Tmax && w_g >= 0 && w_g <= CHART.Wmax) {
+    const wSat = omegaFromPv(Psat_kPa(T), appState.P) * 1000;
+    if (w_g <= wSat) {
+      document.getElementById("inputPair").value = "Tdb_w";
+      updatePairLabels();
+      document.getElementById("val1").value = T.toFixed(1);
+      document.getElementById("val2").value = w_g.toFixed(2);
+      solveStateFromInputs();
+    }
+  }
+});
+
+
+// Event Listeners
+document.getElementById("inputPair").addEventListener("change", updatePairLabels);
+document.getElementById("btnSolveState").addEventListener("click", solveStateFromInputs);
+document.getElementById("procType").addEventListener("change", renderProcInputs);
+document.getElementById("btnSolveProcess").addEventListener("click", solveProcess);
+document.getElementById("btnClearProcess").addEventListener("click", () => {
+  appState.processStates = []; appState.processArrows = [];
+  document.getElementById("procResultsCard").style.display = "none";
+  renderChart();
+});
+
+
+document.getElementById("pressureInput").addEventListener("change", e => {
+  const v = parseFloat(e.target.value);
+  if (v >= 60 && v <= 120) { appState.P = v; solveStateFromInputs(); }
+});
+document.getElementById("btnPStd").addEventListener("click", () => {
+  document.getElementById("pressureInput").value = 101.325;
+  appState.P = 101.325; solveStateFromInputs();
+});
+document.getElementById("btnPBar").addEventListener("click", () => {
+  document.getElementById("pressureInput").value = 100;
+  appState.P = 100; solveStateFromInputs();
+});
+
+
+["chkRH", "chkWB", "chkVol", "chkRays"].forEach(id => {
+  document.getElementById(id).addEventListener("change", renderChart);
+});
+
+
+document.getElementById("btnZoomIn").addEventListener("click", () => {
+  appState.zoom = Math.min(2.6, appState.zoom * 1.25);
+  appState.panX = (CHART.W - CHART.W / appState.zoom) / 2;
+  appState.panY = (CHART.H - CHART.H / appState.zoom) / 2;
+  renderChart();
+});
+document.getElementById("btnZoomOut").addEventListener("click", () => {
+  appState.zoom = Math.max(1, appState.zoom / 1.25);
+  appState.panX = (CHART.W - CHART.W / appState.zoom) / 2;
+  appState.panY = (CHART.H - CHART.H / appState.zoom) / 2;
+  renderChart();
+});
+document.getElementById("btnResetZoom").addEventListener("click", () => {
+  appState.zoom = 1; appState.panX = 0; appState.panY = 0; renderChart();
+});
+
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "tab-quiz" && !appState.quizState) startNewQuiz();
+  });
+});
+
+
+// Guide Ray Steps
+document.querySelectorAll(".guide-step").forEach(step => {
+  step.addEventListener("click", () => {
+    document.querySelectorAll(".guide-step").forEach(s => s.classList.remove("active"));
+    step.classList.add("active");
+    appState.activeRay = step.dataset.ray;
+    if (!appState.currentState) solveStateFromInputs();
+    else renderChart();
+  });
+});
+document.getElementById("btnShowAllRays").addEventListener("click", () => {
+  appState.activeRay = "all";
+  renderChart();
+});
+
+
+// Quiz buttons
+document.getElementById("btnNewQuiz").addEventListener("click", startNewQuiz);
+document.getElementById("btnCheckQuiz").addEventListener("click", checkQuiz);
+
+
+// Theme Toggle (Light Default <-> Dark Mode)
+function applyTheme(theme) {
+  appState.theme = theme;
+  document.documentElement.setAttribute("data-theme", theme);
+  const btn = document.getElementById("btnTheme");
+  if (theme === "dark") {
+    btn.setAttribute("data-ar", "☀️ الوضع الفاتح");
+    btn.setAttribute("data-en", "☀️ Light Mode");
+  } else {
+    btn.setAttribute("data-ar", "🌙 الوضع الداكن");
+    btn.setAttribute("data-en", "🌙 Dark Mode");
+  }
+  btn.textContent = appState.lang === "ar" ? btn.getAttribute("data-ar") : btn.getAttribute("data-en");
+  try { localStorage.setItem("psychrolab_theme", theme); } catch(e) {}
+}
+
+
+document.getElementById("btnTheme").addEventListener("click", () => {
+  applyTheme(appState.theme === "light" ? "dark" : "light");
+});
+
+
+// Language Toggle
+document.getElementById("btnLang").addEventListener("click", () => {
+  appState.lang = appState.lang === "ar" ? "en" : "ar";
+  document.documentElement.lang = appState.lang;
+  document.documentElement.dir = appState.lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-ar]").forEach(el => {
+    el.textContent = el.getAttribute(appState.lang === "ar" ? "data-ar" : "data-en");
+  });
+  if (appState.currentState) updateStateUI(appState.currentState);
+});
+
+
+// Export Chart as PNG
+document.getElementById("btnExportPng").addEventListener("click", () => {
+  const clone = svgElNode.cloneNode(true);
+  const cs = getComputedStyle(document.documentElement);
+  let str = new XMLSerializer().serializeToString(clone);
+  ["--chart-grid-major","--chart-grid-minor","--chart-sat","--chart-rh","--chart-wb","--chart-h","--chart-vol","--chart-axis-text","--chart-point","--chart-process","--text-muted"].forEach(v => {
+    str = str.split(`var(${v})`).join(cs.getPropertyValue(v).trim());
+  });
+  const blob = new Blob([str], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2320; canvas.height = 1320;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = cs.getPropertyValue("--bg-chart").trim();
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    const a = document.createElement("a");
+    a.download = "PsychroLab_Chart.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  };
+  img.src = url;
+});
+
+
+// Initialize (Light Mode Default)
+const savedTheme = (() => { try { return localStorage.getItem("psychrolab_theme"); } catch(e) { return null; } })();
+applyTheme(savedTheme === "dark" ? "dark" : "light");
+renderProcInputs();
+updatePairLabels();
+solveStateFromInputs();
+</script>
+</body>
+</html>
