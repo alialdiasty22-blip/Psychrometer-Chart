@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -33,6 +33,7 @@
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
 
+
       /* Equation High-Contrast Palette (Light) */
       --eq-card-bg: #ffffff;
       --eq-law-bg: #f1f5f9;
@@ -41,6 +42,7 @@
       --eq-res-bg: #e0f2fe;
       --eq-res-border: #0284c7;
       --eq-res-text: #0c4a6e;
+
 
       /* Carrier SI Chart Colors (Light Paper) */
       --chart-grid-major: #82b3a1;
@@ -55,6 +57,7 @@
       --chart-saved: #7c3aed;
       --chart-process: #0284c7;
     }
+
 
     [data-theme="dark"] {
       /* Dark Blueprint Studio Mode */
@@ -79,6 +82,7 @@
       --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
 
+
       /* Equation High-Contrast Palette (Dark) */
       --eq-card-bg: #132038;
       --eq-law-bg: #0c1629;
@@ -87,6 +91,7 @@
       --eq-res-bg: rgba(56, 189, 248, 0.18);
       --eq-res-border: #38bdf8;
       --eq-res-text: #e0f2fe;
+
 
       /* Blueprint Chart Colors (Dark) */
       --chart-grid-major: #1e3a5f;
@@ -101,6 +106,7 @@
       --chart-saved: #c084fc;
       --chart-process: #38bdf8;
     }
+
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -117,6 +123,7 @@
       direction: ltr;
       unicode-bidi: embed;
     }
+
 
     /* COMPACT NON-STICKY HEADER */
     header {
@@ -146,6 +153,7 @@
     .brand h1 { font-size: 0.96rem; font-weight: 800; letter-spacing: -0.2px; line-height: 1.2; }
     .brand p { font-size: 0.72rem; color: var(--text-muted); line-height: 1.2; }
 
+
     .header-controls {
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
     }
@@ -168,6 +176,7 @@
     .btn-sm { padding: 4px 8px; font-size: 0.75rem; border-radius: 7px; }
     .btn-xs { padding: 3px 7px; font-size: 0.72rem; border-radius: 6px; }
 
+
     /* MAIN VERTICAL FLOW */
     main {
       max-width: 1440px;
@@ -177,6 +186,7 @@
       flex-direction: column;
       gap: 14px;
     }
+
 
     .card {
       background: var(--bg-card);
@@ -197,6 +207,7 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
     .card-title { font-size: 0.92rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
+
 
     /* CHART TOP BAR + PRESSURE + LAYERS + ZOOM/PAN */
     .chart-controls-bar {
@@ -227,6 +238,7 @@
     }
     .layer-toggle input { accent-color: var(--accent); cursor: pointer; width: 13px; height: 13px; }
 
+
     /* PAN & ZOOM HELPER BAR (APPEARS WHEN ZOOMED IN) */
     .pan-bar {
       display: none;
@@ -252,6 +264,7 @@
       font-size: 0.74rem;
       font-weight: 800;
     }
+
 
     /* ACTIVE HIGHLIGHT BANNER & LIVE HUD STRIP */
     .hud-strip {
@@ -280,6 +293,7 @@
     }
     .active-ray-banner.visible { display: flex; justify-content: space-between; }
 
+
     /* RESPONSIVE CHART STAGE */
     .chart-stage {
       position: relative;
@@ -303,6 +317,7 @@
     }
     .pulse-ring { animation: pulseRing 1.5s ease-out infinite; }
 
+
     .chart-legend {
       padding: 7px 14px;
       border-top: 1px solid var(--border);
@@ -314,6 +329,7 @@
     .legend-dot {
       display: inline-block; width: 12px; height: 3px; vertical-align: middle; margin-inline-end: 5px; border-radius: 2px;
     }
+
 
     /* NAVIGATION TABS (5 TABS INCLUDING SAVED POINTS LOG) */
     .tabs-nav {
@@ -363,6 +379,7 @@
     .tab-pane { display: none; flex-direction: column; gap: 14px; }
     .tab-pane.active { display: flex; }
 
+
     /* INPUT FORMS */
     .input-panel {
       padding: 14px;
@@ -407,6 +424,7 @@
       font-size: 0.78rem; color: var(--text-muted); font-weight: 700;
     }
 
+
     /* CLICKABLE OUTPUT PROPERTY CARDS */
     .props-grid {
       padding: 14px;
@@ -444,6 +462,7 @@
     }
     .prop-val { font-size: 1.22rem; font-weight: 900; color: var(--text-main); margin: 5px 0 2px; }
     .prop-sub { font-size: 0.74rem; color: var(--accent); font-weight: 700; }
+
 
     /* HIGH-CONTRAST EQUATIONS */
     .math-steps {
@@ -520,6 +539,7 @@
     .mvar { font-style: italic; font-weight: 800; }
     .mvar sub, .mvar sup, sub, sup { font-style: normal; font-size: 0.72em; font-weight: 800; }
 
+
     /* GUIDE STEPS */
     .guide-grid {
       padding: 14px;
@@ -542,6 +562,7 @@
     .guide-step h4 { font-size: 0.88rem; margin-bottom: 4px; color: var(--text-main); font-weight: 800; }
     .guide-step p { font-size: 0.8rem; color: var(--text-secondary); }
 
+
     /* TABLES */
     .table-wrap { overflow-x: auto; padding: 12px 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
@@ -554,6 +575,7 @@
     tbody tr:hover { background: var(--accent-soft); }
     tbody tr.active-row { background: var(--accent-soft); outline: 1.5px solid var(--accent); }
 
+
     /* QUIZ */
     .quiz-box { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
     .quiz-score {
@@ -561,6 +583,7 @@
       background: var(--accent-soft); border: 1.5px solid var(--accent);
       font-weight: 800; color: var(--text-main); display: none;
     }
+
 
     /* MOBILE REFINEMENTS */
     @media (max-width: 780px) {
@@ -579,6 +602,7 @@
       .eq-sub-row { font-size: 0.88rem; }
     }
 
+
     @media print {
       header, .tabs-nav, .chart-controls-bar, .pan-bar, .presets-bar, .active-ray-banner, .no-print { display: none !important; }
       body { background: #ffffff !important; color: #000000 !important; }
@@ -588,6 +612,7 @@
   </style>
 </head>
 <body>
+
 
 <!-- COMPACT NON-STICKY HEADER -->
 <header>
@@ -608,6 +633,7 @@
   </div>
 </header>
 
+
 <main>
   <!-- 1. TOP OF SCREEN: INTERACTIVE CARRIER SI PSYCHROMETRIC CHART -->
   <section class="card" id="chartSection">
@@ -623,6 +649,7 @@
         <button class="btn btn-xs btn-danger" id="btnClearChart" data-ar="🧹 مسح الخريطة" data-en="🧹 Clear Chart">🧹 مسح الخريطة</button>
       </div>
     </div>
+
 
     <!-- COMPACT PRESSURE + LAYER CONTROLS BAR -->
     <div class="chart-controls-bar">
@@ -641,6 +668,7 @@
       </div>
     </div>
 
+
     <!-- PAN CONTROLS BAR (VISIBLE AUTOMATICALLY WHEN ZOOMED IN > 100%) -->
     <div class="pan-bar" id="panBar">
       <span data-ar="✋ اسحب الخريطة بالماوس أو بإصبعك للتحريك (يمين/يسار/أعلى/أسفل) — أو استخدم الأسهم:" data-en="✋ Drag chart to pan in any direction — or use arrows:">✋ اسحب الخريطة بالماوس أو بإصبعك للتحريك (يمين/يسار/أعلى/أسفل) — أو استخدم الأسهم:</span>
@@ -652,6 +680,7 @@
       </div>
     </div>
 
+
     <!-- ACTIVE RAY HIGHLIGHT BANNER -->
     <div class="active-ray-banner" id="activeRayBanner">
       <span id="activeRayText">🎯 يتم تحديد الخاصية على الخريطة</span>
@@ -660,6 +689,7 @@
         <button class="btn btn-xs" id="btnBackToOutputs" data-ar="⬇️ رجوع للنتائج" data-en="⬇️ Back to Values">⬇️ رجوع للنتائج</button>
       </div>
     </div>
+
 
     <!-- LIVE HUD STRIP -->
     <div class="hud-strip">
@@ -670,9 +700,11 @@
       <span style="color:var(--text-muted); font-size:0.74rem;" data-ar="انقر لتحديد نقطة • عجلة الماوس أو إصبعين للتكبير" data-en="Click to plot • Scroll or pinch to zoom">انقر لتحديد نقطة • عجلة الماوس أو إصبعين للتكبير</span>
     </div>
 
+
     <div class="chart-stage" id="chartStage">
       <svg id="psychroSvg" viewBox="0 0 1160 660" xmlns="http://www.w3.org/2000/svg"></svg>
     </div>
+
 
     <div class="chart-legend">
       <div class="legend-items">
@@ -685,6 +717,7 @@
     </div>
   </section>
 
+
   <!-- 2. NAVIGATION TABS (5 TABS) -->
   <nav class="tabs-nav">
     <button class="tab-btn active" data-tab="tab-state"><span data-ar="1. النقطة والأرقام" data-en="1. State Solver">1. النقطة والأرقام</span></button>
@@ -693,6 +726,7 @@
     <button class="tab-btn" data-tab="tab-process"><span data-ar="3. عمليات شيت (4)" data-en="3. HVAC Processes">3. عمليات شيت (4)</span></button>
     <button class="tab-btn" data-tab="tab-quiz"><span data-ar="4. اختبار سريع" data-en="4. Quiz">4. اختبار سريع</span></button>
   </nav>
+
 
   <!-- TAB 1: STATE POINT SOLVER + CLICKABLE OUTPUTS + CRISP EQUATIONS -->
   <section id="tab-state" class="tab-pane active">
@@ -732,7 +766,9 @@
           </div>
         </div>
 
+
         <div class="error-banner" id="stateError"></div>
+
 
         <div class="presets-bar">
           <span data-ar="أمثلة شيت (4):" data-en="Sheet (4) Presets:">أمثلة شيت (4):</span>
@@ -745,6 +781,7 @@
       </div>
     </div>
 
+
     <!-- CALCULATED NUMBERS CARDS -->
     <div class="card" id="outputsCard">
       <div class="card-header">
@@ -752,6 +789,7 @@
       </div>
       <div id="propsGrid"></div>
     </div>
+
 
     <!-- HIGH-CONTRAST TYPESET EQUATIONS -->
     <div class="card" id="mathCard">
@@ -761,6 +799,7 @@
       <div id="stateMathSteps"></div>
     </div>
   </section>
+
 
   <!-- NEW TAB: ENTERED / SAVED POINTS LOG -->
   <section id="tab-points" class="tab-pane">
@@ -777,6 +816,7 @@
       <div class="table-wrap" id="savedPointsContainer"></div>
     </div>
   </section>
+
 
   <!-- TAB 2: INTERACTIVE CHART READING GUIDE -->
   <section id="tab-guide" class="tab-pane">
@@ -822,6 +862,7 @@
     </div>
   </section>
 
+
   <!-- TAB 3: HVAC PROCESSES & SHEET 4 SOLVER -->
   <section id="tab-process" class="tab-pane">
     <div class="card">
@@ -859,7 +900,9 @@
           </div>
         </div>
 
+
         <div class="input-row" id="procInputsContainer"></div>
+
 
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="btnSolveProcess" data-ar="🚀 احسب وارسم العملية على الخريطة" data-en="🚀 Solve & Plot Process">🚀 احسب وارسم العملية على الخريطة</button>
@@ -868,6 +911,7 @@
         <div class="error-banner" id="procError"></div>
       </div>
     </div>
+
 
     <div class="card" id="procResultsCard" style="display:none;">
       <div class="card-header">
@@ -888,6 +932,7 @@
       <div class="math-steps" id="procMathSteps"></div>
     </div>
   </section>
+
 
   <!-- TAB 4: PRACTICE QUIZ -->
   <section id="tab-quiz" class="tab-pane">
@@ -911,12 +956,14 @@
   </section>
 </main>
 
+
 <script>
 // =========================================================================
 // 1. EXACT SI PSYCHROMETRIC PHYSICS ENGINE (IAPWS-95 & LECTURE 9-10)
 // =========================================================================
 const Ra = 0.287055;
 const Rv = 0.46152;
+
 
 function Psat_kPa(T_C) {
   if (T_C >= 0) {
@@ -934,6 +981,7 @@ function Psat_kPa(T_C) {
   }
 }
 
+
 function Tsat_C(P_kPa) {
   let lo = -40.0, hi = 100.0;
   for (let i = 0; i < 65; i++) {
@@ -943,10 +991,12 @@ function Tsat_C(P_kPa) {
   return 0.5 * (lo + hi);
 }
 
+
 function omegaFromPv(Pv, P) { return 0.622 * Pv / Math.max(P - Pv, 1e-6); }
 function PvFromOmega(w, P) { return (w * P) / (0.622 + w); }
 function enthalpy(T_C, w) { return 1.005 * T_C + w * (2500.9 + 1.88 * T_C); }
 function specVol(T_C, Pv, P) { return Ra * (T_C + 273.15) / Math.max(P - Pv, 1e-6); }
+
 
 function omegaFromTdbTwb(Tdb, Twb, P) {
   const Ps_wb = Psat_kPa(Twb);
@@ -956,6 +1006,7 @@ function omegaFromTdbTwb(Tdb, Twb, P) {
   return (ws_wb * hfg_wb - 1.005 * (Tdb - Twb)) / ((2500.9 + 1.88 * Tdb) - hf_wb);
 }
 
+
 function findTwb(Tdb, w, P) {
   let lo = -30.0, hi = Tdb;
   for (let i = 0; i < 60; i++) {
@@ -964,6 +1015,7 @@ function findTwb(Tdb, w, P) {
   }
   return 0.5 * (lo + hi);
 }
+
 
 function computeFullState(Tdb, w, P) {
   if (isNaN(Tdb) || isNaN(w) || w < 0) throw new Error("Invalid physical state (ω < 0).");
@@ -985,6 +1037,7 @@ function computeFullState(Tdb, w, P) {
   const cpm = 1.005 + 1.88 * wClamped;
   return { Tdb, Twb, Tdp, w: wClamped, wSat, RH, mu, Pv, Psat, h, v, rho_a, rho_v, cpm, P };
 }
+
 
 function solveFromPair(pair, v1, v2, P) {
   if (pair === "Tdb_w") return computeFullState(v1, v2 / 1000.0, P);
@@ -1026,9 +1079,11 @@ function solveFromPair(pair, v1, v2, P) {
   throw new Error("Unknown input pair.");
 }
 
+
 function frac(num, den) {
   return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
 }
+
 
 // =========================================================================
 // 2. CHART GEOMETRY, ZOOM & PAN STATE
@@ -1040,10 +1095,12 @@ const CHART = {
   W: 1160, H: 660
 };
 
+
 function tx(T) { return CHART.padL + ((T - CHART.Tmin) / (CHART.Tmax - CHART.Tmin)) * (CHART.W - CHART.padL - CHART.padR); }
 function ty(w_g) { return (CHART.H - CHART.padB) - ((w_g - CHART.Wmin) / (CHART.Wmax - CHART.Wmin)) * (CHART.H - CHART.padT - CHART.padB); }
 function invT(px) { return CHART.Tmin + ((px - CHART.padL) / (CHART.W - CHART.padL - CHART.padR)) * (CHART.Tmax - CHART.Tmin); }
 function invW(py) { return CHART.Wmin + (((CHART.H - CHART.padB) - py) / (CHART.H - CHART.padT - CHART.padB)) * (CHART.Wmax - CHART.Wmin); }
+
 
 let appState = {
   P: 101.325,
@@ -1064,6 +1121,7 @@ let appState = {
   quizState: null
 };
 
+
 // Drag & Pinch tracking
 let isDragging = false;
 let didDrag = false;
@@ -1071,6 +1129,7 @@ let dragStartClientX = 0, dragStartClientY = 0;
 let dragStartPanX = 0, dragStartPanY = 0;
 let touchMode = "none"; // "none" | "pan" | "pinch"
 let pinchStartDist = 0, pinchStartZoom = 1, pinchFx = 0, pinchFy = 0;
+
 
 function clampPan() {
   if (appState.zoom <= 1.005) {
@@ -1098,6 +1157,7 @@ function clampPan() {
   }
 }
 
+
 function zoomAt(newZoom, fx, fy) {
   const oldZoom = appState.zoom;
   newZoom = Math.max(1, Math.min(5, newZoom));
@@ -1113,6 +1173,7 @@ function zoomAt(newZoom, fx, fy) {
   renderChart();
 }
 
+
 function panByFraction(fracX, fracY) {
   if (appState.zoom <= 1) return;
   const vw = CHART.W / appState.zoom;
@@ -1123,12 +1184,14 @@ function panByFraction(fracX, fracY) {
   renderChart();
 }
 
+
 function svgEl(tag, attrs = {}, text = null) {
   const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   if (text !== null) el.textContent = text;
   return el;
 }
+
 
 function drawBadge(parent, x, y, text, bg, anchor = "middle") {
   const w = Math.max(50, text.length * 7.1 + 14);
@@ -1146,6 +1209,7 @@ function drawBadge(parent, x, y, text, bg, anchor = "middle") {
   }, text));
 }
 
+
 function scrollToChartAndFlash() {
   const sec = document.getElementById("chartSection");
   sec.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1154,6 +1218,7 @@ function scrollToChartAndFlash() {
   sec.classList.add("chart-flash");
   setTimeout(() => sec.classList.remove("chart-flash"), 1400);
 }
+
 
 // =========================================================================
 // 3. SVG VECTOR CHART RENDERER
@@ -1169,9 +1234,11 @@ function renderChart() {
   const showSaved = document.getElementById("chkShowSaved").checked;
   const connectSaved = document.getElementById("chkConnectSaved").checked;
 
+
   const vw = CHART.W / appState.zoom;
   const vh = CHART.H / appState.zoom;
   svg.setAttribute("viewBox", `${appState.panX} ${appState.panY} ${vw} ${vh}`);
+
 
   const defs = svgEl("defs");
   const clip = svgEl("clipPath", { id: "chartClip" });
@@ -1185,12 +1252,15 @@ function renderChart() {
   clip.appendChild(svgEl("polygon", { points: clipPts.join(" ") }));
   defs.appendChild(clip);
 
+
   const marker = svgEl("marker", { id: "arrowHead", markerWidth: "9", markerHeight: "9", refX: "7", refY: "3.5", orient: "auto" });
   marker.appendChild(svgEl("polygon", { points: "0 0, 8 3.5, 0 7", fill: "var(--chart-process)" }));
   defs.appendChild(marker);
   svg.appendChild(defs);
 
+
   const gGrid = svgEl("g", { "clip-path": "url(#chartClip)" });
+
 
   for (let T = CHART.Tmin; T <= CHART.Tmax; T += 1) {
     const isMaj = (T % 5 === 0);
@@ -1208,6 +1278,7 @@ function renderChart() {
       "stroke-width": isMaj ? 1.05 : 0.55
     }));
   }
+
 
   if (showRH) {
     for (let rh = 10; rh <= 90; rh += 10) {
@@ -1234,6 +1305,7 @@ function renderChart() {
     }
   }
 
+
   if (showWB) {
     for (let hVal = 0; hVal <= 145; hVal += 5) {
       const T0 = hVal / 1.005;
@@ -1246,6 +1318,7 @@ function renderChart() {
       }));
     }
   }
+
 
   if (showVol) {
     for (let vol = 0.75; vol <= 0.96; vol += 0.05) {
@@ -1273,6 +1346,7 @@ function renderChart() {
     }
   }
 
+
   // Highlighted RH or v curve for active state
   if (appState.currentState && appState.processStates.length === 0 && showRays) {
     const st = appState.currentState;
@@ -1298,7 +1372,9 @@ function renderChart() {
     }
   }
 
+
   svg.appendChild(gGrid);
+
 
   // Outer Frame & Axes
   const gAxes = svgEl("g");
@@ -1315,6 +1391,7 @@ function renderChart() {
     fill: "var(--chart-axis-text)", "font-size": "13", "font-weight": "800", "text-anchor": "middle"
   }, "Dry Bulb Temperature — °C"));
 
+
   gAxes.appendChild(svgEl("line", { x1: tx(CHART.Tmax), y1: ty(0), x2: tx(CHART.Tmax), y2: ty(CHART.Wmax), stroke: "var(--chart-sat)", "stroke-width": 2 }));
   for (let w = 0; w <= CHART.Wmax; w += 2) {
     gAxes.appendChild(svgEl("line", { x1: tx(CHART.Tmax), y1: ty(w), x2: tx(CHART.Tmax) + 5, y2: ty(w), stroke: "var(--chart-sat)", "stroke-width": 1.3 }));
@@ -1329,6 +1406,7 @@ function renderChart() {
     transform: `rotate(-90 ${tx(CHART.Tmax) + 50} ${(ty(0) + ty(CHART.Wmax)) / 2})`
   }, "Moisture Content — g/kg Dry Air"));
 
+
   const shfX = tx(CHART.Tmax) + 78;
   gAxes.appendChild(svgEl("line", { x1: shfX, y1: ty(CHART.Wmax), x2: shfX, y2: ty(8), stroke: "var(--chart-axis-text)", "stroke-width": 1.3 }));
   [1.00, 0.90, 0.80, 0.70, 0.60, 0.50, 0.40].forEach(shf => {
@@ -1340,6 +1418,7 @@ function renderChart() {
   const alignW = omegaFromPv(0.5 * Psat_kPa(24), P) * 1000;
   gAxes.appendChild(svgEl("circle", { cx: tx(24), cy: ty(alignW), r: 5.5, fill: "none", stroke: "var(--chart-sat)", "stroke-width": 1.4 }));
   gAxes.appendChild(svgEl("circle", { cx: tx(24), cy: ty(alignW), r: 1.8, fill: "var(--chart-sat)" }));
+
 
   let satPath = "", topCapStart = null;
   for (let T = CHART.Tmin; T <= CHART.Tmax; T += 0.25) {
@@ -1354,6 +1433,7 @@ function renderChart() {
     gAxes.appendChild(svgEl("line", { x1: tx(topCapStart), y1: ty(CHART.Wmax), x2: tx(CHART.Tmax), y2: ty(CHART.Wmax), stroke: "var(--chart-sat)", "stroke-width": 2 }));
   }
 
+
   for (let Ts = -5; Ts <= 33; Ts += 5) {
     const ws = omegaFromPv(Psat_kPa(Ts), P) * 1000;
     if (ws <= CHART.Wmax) {
@@ -1364,6 +1444,7 @@ function renderChart() {
       }, `${Ts}°`));
     }
   }
+
 
   if (showWB) {
     const rulerOffsetX = -52, rulerOffsetY = -28;
@@ -1407,15 +1488,18 @@ function renderChart() {
     }
   }
 
+
   gAxes.appendChild(svgEl("text", {
     x: 20, y: 26, fill: "var(--chart-sat)", "font-size": "12.5", "font-weight": "900"
   }, `CARRIER SI CHART | P = ${P.toFixed(3)} kPa`));
   svg.appendChild(gAxes);
 
+
   // =========================================================================
   // 4. OVERLAYS: SAVED POINTS, ACTIVE STATE POINT + RAYS, OR PROCESS PATHS
   // =========================================================================
   const gOverlay = svgEl("g");
+
 
   // 4A. Optional multi-point saved overlay
   if (showSaved && appState.savedPoints.length > 0 && appState.processStates.length === 0) {
@@ -1439,11 +1523,13 @@ function renderChart() {
     });
   }
 
+
   // 4B. Active state point + rays
   if (appState.currentState && appState.processStates.length === 0) {
     const st = appState.currentState;
     const px = tx(st.Tdb), py = ty(st.w * 1000);
     const ray = appState.activeRay;
+
 
     if (showRays) {
       if (ray === "all" || ray === "Tdb") {
@@ -1521,6 +1607,7 @@ function renderChart() {
       }
     }
 
+
     const activeMeta = appState.savedPoints.find(p => p.id === appState.activePointId);
     if (activeMeta && appState.activeRay === "all") {
       drawBadge(gOverlay, px + 12, py - 18, activeMeta.name, "#dc2626", "start");
@@ -1528,6 +1615,7 @@ function renderChart() {
     gOverlay.appendChild(svgEl("circle", { cx: px, cy: py, r: 12, fill: "var(--chart-point)", opacity: "0.28", class: "pulse-ring" }));
     gOverlay.appendChild(svgEl("circle", { cx: px, cy: py, r: 6.2, fill: "var(--chart-point)", stroke: "#ffffff", "stroke-width": 2.2 }));
   }
+
 
   // 4C. Process paths (+ optional Sensible/Latent Triangle)
   if (appState.processStates.length > 0) {
@@ -1579,8 +1667,10 @@ function renderChart() {
     });
   }
 
+
   svg.appendChild(gOverlay);
 }
+
 
 // =========================================================================
 // 5. CLEAR CHART COMPLETELY (CLEAN / PURE CHART MODE)
@@ -1598,8 +1688,10 @@ function clearChartCompletely() {
   document.getElementById("activeRayBanner").classList.remove("visible");
   document.getElementById("procResultsCard").style.display = "none";
 
+
   document.getElementById("hudTitle").textContent = appState.lang === "ar" ? "خريطة صافية" : "CLEAN CHART";
   document.getElementById("hudBody").textContent = "Tdb: -- °C | ω: -- g/kg | RH: -- % | Twb: -- °C | h: -- kJ/kg";
+
 
   const emptyMsg = appState.lang === "ar"
     ? "✨ الخريطة صافية الآن بدون أي نقاط — أدخل معطيين بالأعلى أو انقر مباشرة على الخريطة لحساب نقطة جديدة."
@@ -1607,9 +1699,11 @@ function clearChartCompletely() {
   document.getElementById("propsGrid").innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
   document.getElementById("stateMathSteps").innerHTML = `<div class="empty-state">${appState.lang === "ar" ? "ستظهر المعادلات وخطوات الحساب هنا فور تحديد أي نقطة." : "Step-by-step equations will appear here once a point is plotted."}</div>`;
 
+
   renderSavedPointsTab();
   renderChart();
 }
+
 
 // =========================================================================
 // 6. SAVED / ENTERED POINTS LOG MANAGEMENT
@@ -1623,6 +1717,7 @@ function persistPoints() {
   } catch (e) {}
 }
 
+
 function loadPersistedPoints() {
   try {
     const raw = localStorage.getItem("psychrolab_points_v3");
@@ -1635,6 +1730,7 @@ function loadPersistedPoints() {
   } catch (e) {}
 }
 
+
 function logEnteredPoint(st, pair, v1, v2, customName = "") {
   // Avoid adding exact duplicate of the last saved point unless custom name is explicitly different
   const last = appState.savedPoints[appState.savedPoints.length - 1];
@@ -1646,6 +1742,7 @@ function logEnteredPoint(st, pair, v1, v2, customName = "") {
     renderSavedPointsTab();
     return last.id;
   }
+
 
   const id = "pt_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
   const name = (customName && customName.trim()) ? customName.trim() : `P${appState.nextPointSeq++}`;
@@ -1665,12 +1762,15 @@ function logEnteredPoint(st, pair, v1, v2, customName = "") {
   return id;
 }
 
+
 function renderSavedPointsTab() {
   const badge = document.getElementById("pointsCountBadge");
   if (badge) badge.textContent = appState.savedPoints.length;
 
+
   const container = document.getElementById("savedPointsContainer");
   if (!container) return;
+
 
   if (appState.savedPoints.length === 0) {
     container.innerHTML = `<div class="empty-state">${
@@ -1680,6 +1780,7 @@ function renderSavedPointsTab() {
     }</div>`;
     return;
   }
+
 
   const rows = appState.savedPoints.map(pt => {
     const s = pt.state;
@@ -1706,6 +1807,7 @@ function renderSavedPointsTab() {
     `;
   }).join("");
 
+
   container.innerHTML = `
     <table>
       <thead>
@@ -1727,6 +1829,7 @@ function renderSavedPointsTab() {
   `;
 }
 
+
 window.selectSavedPoint = function(id) {
   const pt = appState.savedPoints.find(p => p.id === id);
   if (!pt) return;
@@ -1743,6 +1846,7 @@ window.selectSavedPoint = function(id) {
   scrollToChartAndFlash();
 };
 
+
 window.renameSavedPoint = function(id) {
   const pt = appState.savedPoints.find(p => p.id === id);
   if (!pt) return;
@@ -1755,6 +1859,7 @@ window.renameSavedPoint = function(id) {
   }
 };
 
+
 window.deleteSavedPoint = function(id) {
   appState.savedPoints = appState.savedPoints.filter(p => p.id !== id);
   persistPoints();
@@ -1765,6 +1870,7 @@ window.deleteSavedPoint = function(id) {
     renderChart();
   }
 };
+
 
 // =========================================================================
 // 7. STATE POINT UI RENDERING (CLICKABLE CARDS + PROFESSIONAL EQUATIONS)
@@ -1781,6 +1887,7 @@ function updateActiveRayBanner(cardObj) {
   }
 }
 
+
 function updateStateUI(st) {
   appState.currentState = st;
   appState.processStates = [];
@@ -1789,9 +1896,11 @@ function updateStateUI(st) {
   appState.highlightProcIdx = -1;
   renderChart();
 
+
   document.getElementById("hudTitle").textContent = appState.lang === "ar" ? "النقطة الحالية" : "ACTIVE STATE";
   document.getElementById("hudBody").textContent =
     `Tdb: ${st.Tdb.toFixed(2)}°C | ω: ${(st.w*1000).toFixed(2)} g/kg | RH: ${st.RH.toFixed(1)}% | Twb: ${st.Twb.toFixed(2)}°C | h: ${st.h.toFixed(2)} kJ/kg`;
+
 
   const cards = [
     { key: "Tdb", ar: "درجة الحرارة الجافة (Tdb)", en: "Dry Bulb Temp (Tdb)", val: `${st.Tdb.toFixed(2)} °C`, sub: `${(st.Tdb + 273.15).toFixed(2)} K` },
@@ -1806,10 +1915,12 @@ function updateStateUI(st) {
     { key: "rho", ar: "كثافة البخار (ρv)", en: "Vapor Density (ρv)", val: `${st.rho_v.toFixed(5)} kg/m³`, sub: `Cpm = ${st.cpm.toFixed(4)} kJ/kg·K` }
   ];
 
+
   const gridHost = document.getElementById("propsGrid");
   gridHost.innerHTML = `<div class="props-grid" id="propsGridInner"></div>`;
   const grid = document.getElementById("propsGridInner");
   let activeCardObj = null;
+
 
   cards.forEach(c => {
     const isSel = appState.activeRay === c.key;
@@ -1833,7 +1944,9 @@ function updateStateUI(st) {
     grid.appendChild(div);
   });
 
+
   updateActiveRayBanner(activeCardObj);
+
 
   const Pa = st.P - st.Pv;
   const TK = st.Tdb + 273.15;
@@ -1862,6 +1975,7 @@ function updateStateUI(st) {
       </div>
     </div>
 
+
     <div class="eq-card">
       <div class="eq-header">
         <span class="eq-num">2</span>
@@ -1887,6 +2001,7 @@ function updateStateUI(st) {
       </div>
     </div>
 
+
     <div class="eq-card">
       <div class="eq-header">
         <span class="eq-num">3</span>
@@ -1908,6 +2023,7 @@ function updateStateUI(st) {
         </div>
       </div>
     </div>
+
 
     <div class="eq-card">
       <div class="eq-header">
@@ -1935,6 +2051,7 @@ function updateStateUI(st) {
   </div>`;
 }
 
+
 const pairLabels = {
   Tdb_w: ["Dry Bulb Temp Tdb (°C)", "Humidity Ratio ω (g/kg)"],
   Tdb_RH: ["Dry Bulb Temp Tdb (°C)", "Relative Humidity RH (%)"],
@@ -1945,11 +2062,13 @@ const pairLabels = {
   h_w: ["Specific Enthalpy h (kJ/kg)", "Humidity Ratio ω (g/kg)"]
 };
 
+
 function updatePairLabels() {
   const pair = document.getElementById("inputPair").value;
   document.getElementById("lblVal1").textContent = pairLabels[pair][0];
   document.getElementById("lblVal2").textContent = pairLabels[pair][1];
 }
+
 
 function solveStateFromInputs(scroll = false, shouldLog = true, forcedName = "") {
   const errEl = document.getElementById("stateError");
@@ -1972,6 +2091,7 @@ function solveStateFromInputs(scroll = false, shouldLog = true, forcedName = "")
   }
 }
 
+
 window.loadStatePreset = function(pair, v1, v2, P, labelName = "") {
   appState.P = P;
   appState.activeRay = "all";
@@ -1982,6 +2102,7 @@ window.loadStatePreset = function(pair, v1, v2, P, labelName = "") {
   document.getElementById("val2").value = v2;
   solveStateFromInputs(true, true, labelName);
 };
+
 
 // =========================================================================
 // 8. HVAC PROCESS SOLVER
@@ -2057,6 +2178,7 @@ const procFields = {
   ]
 };
 
+
 function renderProcInputs() {
   const type = document.getElementById("procType").value;
   const cont = document.getElementById("procInputsContainer");
@@ -2074,6 +2196,7 @@ function renderProcInputs() {
   });
 }
 
+
 function buildEqCard(num, title, lawHtml, subHtml, resHtml) {
   return `
     <div class="eq-card">
@@ -2087,12 +2210,14 @@ function buildEqCard(num, title, lawHtml, subHtml, resHtml) {
   `;
 }
 
+
 function solveProcess(scroll = true) {
   const err = document.getElementById("procError");
   err.style.display = "none";
   const P = appState.P;
   const type = document.getElementById("procType").value;
   const g = id => parseFloat(document.getElementById(id).value);
+
 
   try {
     let states = [], arrows = [], summary = [], eqHtml = "";
@@ -2233,6 +2358,7 @@ function solveProcess(scroll = true) {
       const s1 = solveFromPair("Tdb_" + t1Type, g("p_T1"), g("p_v1"), P); s1.label = "1 (In)";
       const s2 = solveFromPair("Tdb_" + t2Type, g("p_T2"), g("p_v2"), P); s2.label = "2 (Out)";
 
+
       const flowVal = g("p_flow");
       const fBasis = document.getElementById("p_fbasis").value;
       let ma_s = 0, maDesc = "";
@@ -2241,6 +2367,7 @@ function solveProcess(scroll = true) {
       else if (fBasis === "m3m_1") { ma_s = (flowVal / s1.v) / 60; maDesc = `(${flowVal} / ${s1.v.toFixed(4)}) / 60 = ${ma_s.toFixed(4)} kg/s`; }
       else if (fBasis === "kgs") { ma_s = flowVal; maDesc = `${ma_s.toFixed(4)} kg/s (given)`; }
       else { ma_s = flowVal / 60; maDesc = `${flowVal} / 60 = ${ma_s.toFixed(4)} kg/s`; }
+
 
       // Determine physically valid intermediate corner B for Sensible / Latent triangle
       // If (T2, w1) is inside saturation curve, use B = (T2, w1): 1->B sensible, B->2 latent
@@ -2269,18 +2396,22 @@ function solveProcess(scroll = true) {
         bInfo = `B = (Tdb1=${s1.Tdb.toFixed(1)}°C, ω2=${(s2.w*1000).toFixed(2)} g/kg), hB = ${sB.h.toFixed(2)} kJ/kg`;
       }
 
+
       const Qtot_kW = ma_s * (s2.h - s1.h);
       const mw_s = ma_s * (s2.w - s1.w); // + added, - condensed
       const denomSHF = Math.abs(Qs_kW) + Math.abs(QL_kW);
       const SHF = denomSHF > 1e-6 ? Math.abs(Qs_kW) / denomSHF : 1.0;
+
 
       // Exact condensate enthalpy correction if cooling & dehumidifying (w2 < w1)
       const isCondensing = mw_s < -1e-7;
       const hf2 = 4.186 * Math.max(0, s2.Tdb);
       const Q_with_cond_kW = isCondensing ? (ma_s * (s1.h - s2.h) - Math.abs(mw_s) * hf2) : Math.abs(Qtot_kW);
 
+
       const procName = (s2.Tdb > s1.Tdb + 0.05 ? "Heating" : s2.Tdb < s1.Tdb - 0.05 ? "Cooling" : "Isothermal")
         + " & " + (s2.w > s1.w + 1e-5 ? "Humidifying" : s2.w < s1.w - 1e-5 ? "Dehumidifying" : "Const ω");
+
 
       states = [s1, sB, s2];
       arrows = [
@@ -2289,6 +2420,7 @@ function solveProcess(scroll = true) {
         { from: 0, to: 2 }
       ];
       appState.processTriangle = { i1: 0, iB: 1, i2: 2 };
+
 
       summary = [
         { k: "Total Heat (Qtot)", v: `${Math.abs(Qtot_kW).toFixed(2)} kW`, s: `${procName} (${(Math.abs(Qtot_kW)/3.51685).toFixed(2)} TR)`, idx: 2 },
@@ -2301,6 +2433,7 @@ function solveProcess(scroll = true) {
         summary.push({ k: "Q̇ (with Condensate hf2)", v: `${Q_with_cond_kW.toFixed(2)} kW`, s: `hf(${s2.Tdb.toFixed(0)}°C) ≈ ${hf2.toFixed(1)} kJ/kg`, idx: 2 });
       }
 
+
       eqHtml =
         buildEqCard(1, "Dry Air Mass Flow & Moisture Transfer (ṁa & ṁw)",
           `<span class="mvar">ṁ<sub>a</sub></span> = ${frac('<span class="mvar">V̇</span>', '<span class="mvar">v</span>')} &nbsp;,&nbsp; <span class="mvar">ṁ<sub>w</sub></span> = <span class="mvar">ṁ<sub>a</sub></span>(<span class="mvar">ω<sub>2</sub></span> − <span class="mvar">ω<sub>1</sub></span>)`,
@@ -2312,12 +2445,14 @@ function solveProcess(scroll = true) {
           `<span>Q̇<sub>s</sub> = ${Qs_kW.toFixed(2)} kW</span><span>Q̇<sub>L</sub> = ${QL_kW.toFixed(2)} kW</span><span>SHF = ${SHF.toFixed(3)}</span>`);
     }
 
+
     if (type !== "general") appState.processTriangle = null;
     appState.processStates = states;
     appState.processArrows = arrows;
     appState.highlightProcIdx = -1;
     renderChart();
     if (scroll) scrollToChartAndFlash();
+
 
     document.getElementById("procResultsCard").style.display = "block";
     document.getElementById("procSummaryCards").innerHTML = summary.map(c => `
@@ -2328,6 +2463,7 @@ function solveProcess(scroll = true) {
       </div>
     `).join("");
 
+
     document.querySelector("#procStateTable tbody").innerHTML = states.map((s, idx) => `
       <tr class="mono" onclick="focusProcessState(${idx})">
         <td><strong>📍 ${s.label}</strong></td>
@@ -2336,6 +2472,7 @@ function solveProcess(scroll = true) {
       </tr>
     `).join("");
 
+
     document.getElementById("procMathSteps").innerHTML = eqHtml;
   } catch (e) {
     err.textContent = "⚠️ " + e.message;
@@ -2343,16 +2480,19 @@ function solveProcess(scroll = true) {
   }
 }
 
+
 window.focusProcessState = function(idx) {
   appState.highlightProcIdx = idx;
   renderChart();
   scrollToChartAndFlash();
 };
 
+
 window.loadProcessPreset = function(code) {
   const setP = p => { appState.P = p; document.getElementById("pressureInput").value = p; };
   const setType = t => { document.getElementById("procType").value = t; renderProcInputs(); };
   const setVals = obj => { for (const [k, v] of Object.entries(obj)) document.getElementById(k).value = v; };
+
 
   if (code === "Q4") { setP(101.325); setType("sensible"); setVals({ p_T1: 35, p_RH1: 50, p_T2: 25, p_V: 40 }); }
   else if (code === "Q5") { setP(101.325); setType("sensible"); setVals({ p_T1: 20, p_RH1: 75, p_T2: 30, p_V: 90 }); }
@@ -2366,6 +2506,7 @@ window.loadProcessPreset = function(code) {
   else if (code === "Q14") { setP(101.325); setType("mixing"); setVals({ p_T1: 30, p_m1: 3, p_w1: 30, p_T2: 20, p_m2: 2, p_RH2: 70, p_unit: 2 }); }
   solveProcess(true);
 };
+
 
 // =========================================================================
 // 9. PRACTICE QUIZ MODE
@@ -2383,6 +2524,7 @@ function startNewQuiz() {
   clearChartCompletely();
 }
 
+
 function checkQuiz() {
   const q = appState.quizState;
   if (!q) return;
@@ -2398,16 +2540,19 @@ function checkQuiz() {
   scrollToChartAndFlash();
 }
 
+
 // =========================================================================
 // 10. FULL INTERACTION: WHEEL ZOOM, DRAG PAN, TOUCH PINCH/PAN, CLICK-TO-PLOT
 // =========================================================================
 const svgElNode = document.getElementById("psychroSvg");
+
 
 function svgCoordsFromClient(cx, cy) {
   const pt = svgElNode.createSVGPoint();
   pt.x = cx; pt.y = cy;
   return pt.matrixTransform(svgElNode.getScreenCTM().inverse());
 }
+
 
 // Wheel Zoom (around mouse cursor)
 svgElNode.addEventListener("wheel", e => {
@@ -2416,6 +2561,7 @@ svgElNode.addEventListener("wheel", e => {
   const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
   zoomAt(appState.zoom * factor, p.x, p.y);
 }, { passive: false });
+
 
 // Mouse Drag Pan
 svgElNode.addEventListener("mousedown", e => {
@@ -2428,6 +2574,7 @@ svgElNode.addEventListener("mousedown", e => {
   dragStartPanY = appState.panY;
   if (appState.zoom > 1) clampPan();
 });
+
 
 window.addEventListener("mousemove", e => {
   if (isDragging && appState.zoom > 1) {
@@ -2460,12 +2607,14 @@ window.addEventListener("mousemove", e => {
   }
 });
 
+
 window.addEventListener("mouseup", () => {
   if (isDragging) {
     isDragging = false;
     clampPan();
   }
 });
+
 
 // Touch Pan (1 finger when zoomed) & Pinch-to-Zoom (2 fingers anytime)
 svgElNode.addEventListener("touchstart", e => {
@@ -2490,6 +2639,7 @@ svgElNode.addEventListener("touchstart", e => {
   }
 }, { passive: false });
 
+
 svgElNode.addEventListener("touchmove", e => {
   if (touchMode === "pinch" && e.touches.length === 2) {
     e.preventDefault();
@@ -2513,11 +2663,13 @@ svgElNode.addEventListener("touchmove", e => {
   }
 }, { passive: false });
 
+
 svgElNode.addEventListener("touchend", e => {
   if (e.touches.length === 0) {
     touchMode = "none";
   }
 });
+
 
 // Click-to-Plot (ignored if user just dragged/panned)
 svgElNode.addEventListener("click", e => {
@@ -2536,6 +2688,7 @@ svgElNode.addEventListener("click", e => {
   }
 });
 
+
 // Toolbar & Button Listeners
 document.getElementById("inputPair").addEventListener("change", updatePairLabels);
 document.getElementById("btnSolveState").addEventListener("click", () => { appState.activeRay = "all"; solveStateFromInputs(true, true); });
@@ -2545,6 +2698,7 @@ document.getElementById("procType").addEventListener("change", renderProcInputs)
 document.getElementById("btnSolveProcess").addEventListener("click", () => solveProcess(true));
 document.getElementById("btnClearProcess").addEventListener("click", clearChartCompletely);
 
+
 document.getElementById("btnClearActiveRay").addEventListener("click", () => {
   appState.activeRay = "all";
   if (appState.currentState) updateStateUI(appState.currentState);
@@ -2552,6 +2706,7 @@ document.getElementById("btnClearActiveRay").addEventListener("click", () => {
 document.getElementById("btnBackToOutputs").addEventListener("click", () => {
   document.getElementById("outputsCard").scrollIntoView({ behavior: "smooth", block: "start" });
 });
+
 
 document.getElementById("pressureInput").addEventListener("change", e => {
   const v = parseFloat(e.target.value);
@@ -2572,9 +2727,11 @@ document.getElementById("btnPBar").addEventListener("click", () => {
   if (appState.currentState) solveStateFromInputs(false, false); else renderChart();
 });
 
+
 ["chkRH", "chkWB", "chkVol", "chkRays"].forEach(id => {
   document.getElementById(id).addEventListener("change", renderChart);
 });
+
 
 // Sync "Show Saved Points" checkboxes between chart toolbar & Points tab
 document.getElementById("chkShowSaved").addEventListener("change", e => {
@@ -2594,6 +2751,7 @@ document.getElementById("chkConnectSaved").addEventListener("change", () => {
   renderChart();
 });
 
+
 document.getElementById("btnDeleteAllPoints").addEventListener("click", () => {
   if (appState.savedPoints.length === 0) return;
   appState.savedPoints = [];
@@ -2601,6 +2759,7 @@ document.getElementById("btnDeleteAllPoints").addEventListener("click", () => {
   persistPoints();
   clearChartCompletely();
 });
+
 
 document.getElementById("btnCopyPointsCsv").addEventListener("click", () => {
   if (appState.savedPoints.length === 0) return;
@@ -2614,6 +2773,7 @@ document.getElementById("btnCopyPointsCsv").addEventListener("click", () => {
     navigator.clipboard.writeText(csv).then(() => alert(appState.lang === "ar" ? "تم نسخ جدول النقاط بنجاح!" : "Points table copied as CSV!"));
   }
 });
+
 
 // Zoom & Pan Arrow Buttons
 document.getElementById("btnZoomIn").addEventListener("click", () => {
@@ -2635,6 +2795,7 @@ document.getElementById("btnPanRight").addEventListener("click", () => panByFrac
 document.getElementById("btnPanUp").addEventListener("click", () => panByFraction(0, -0.22));
 document.getElementById("btnPanDown").addEventListener("click", () => panByFraction(0, 0.22));
 
+
 // Tabs
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -2646,6 +2807,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     if (btn.dataset.tab === "tab-points") renderSavedPointsTab();
   });
 });
+
 
 // Guide Ray Steps
 document.querySelectorAll(".guide-step").forEach(step => {
@@ -2665,8 +2827,10 @@ document.getElementById("btnShowAllRays").addEventListener("click", () => {
   scrollToChartAndFlash();
 });
 
+
 document.getElementById("btnNewQuiz").addEventListener("click", startNewQuiz);
 document.getElementById("btnCheckQuiz").addEventListener("click", checkQuiz);
+
 
 // Theme Toggle
 function applyTheme(theme) {
@@ -2684,9 +2848,11 @@ function applyTheme(theme) {
   try { localStorage.setItem("psychrolab_theme", theme); } catch(e) {}
 }
 
+
 document.getElementById("btnTheme").addEventListener("click", () => {
   applyTheme(appState.theme === "light" ? "dark" : "light");
 });
+
 
 // Language Toggle
 document.getElementById("btnLang").addEventListener("click", () => {
@@ -2700,6 +2866,7 @@ document.getElementById("btnLang").addEventListener("click", () => {
   else clearChartCompletely();
   renderSavedPointsTab();
 });
+
 
 // PNG Export
 document.getElementById("btnExportPng").addEventListener("click", () => {
@@ -2728,6 +2895,7 @@ document.getElementById("btnExportPng").addEventListener("click", () => {
   img.src = url;
 });
 
+
 // Initialize
 const savedTheme = (() => { try { return localStorage.getItem("psychrolab_theme"); } catch(e) { return null; } })();
 applyTheme(savedTheme === "dark" ? "dark" : "light");
@@ -2738,6 +2906,7 @@ clampPan();
 renderSavedPointsTab();
 // Start with a clean, pure chart (or if you prefer, ready for first input!)
 clearChartCompletely();
+document.getElementById("btnLang").click();
 </script>
 </body>
 </html>
