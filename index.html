@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PsychroLab Pro v3 — الخريطة السيكرومترية التفاعلية</title>
+  <title>PsychroLab Pro — الخريطة السيكرومترية التفاعلية وحاسبة التكييف</title>
+  <meta name="description" content="خريطة كارير السيكرومترية التفاعلية (Carrier SI) لحساب خصائص الهواء الرطب وحل جميع عمليات التكييف بالخطوات والمعادلات." />
+  <meta name="theme-color" content="#0369a1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PsychroLab Pro — الخريطة السيكرومترية التفاعلية (Carrier SI)" />
+  <meta property="og:description" content="أدخل أي معطيين لاستخراج جميع خصائص الهواء الرطب، وحل عمليات التكييف بالخطوات، مع رسم المسار ومثلث الحرارة المحسوسة والكامنة." />
   <style>
     :root {
       /* Light Mode (Default - Crisp Engineering Studio & Classic Carrier Paper) */
@@ -834,6 +839,7 @@
               <option value="desiccant">4. Silica Gel Drying + Cooling (تجفيف كيميائي + تبريد)</option>
               <option value="heat_humid">5. Heating + Steam Humidification (تسخين وترطيب بالبخار)</option>
               <option value="mixing">6. Adiabatic Mixing of 2 Streams (الخلط الأديباتي لتيارين)</option>
+              <option value="general">7. General Process: State 1 → State 2 (عملية عامة بين أي نقطتين + SHF)</option>
             </select>
           </div>
           <div class="field" style="grid-column: span 2;">
@@ -841,7 +847,9 @@
             <div style="display:flex; flex-wrap:wrap; gap:5px;">
               <button class="btn btn-xs" onclick="loadProcessPreset('Q4')">Q4</button>
               <button class="btn btn-xs" onclick="loadProcessPreset('Q5')">Q5</button>
+              <button class="btn btn-xs" onclick="loadProcessPreset('Q6')">Q6</button>
               <button class="btn btn-xs" onclick="loadProcessPreset('Q8')">Q8</button>
+              <button class="btn btn-xs" onclick="loadProcessPreset('Q9')">Q9</button>
               <button class="btn btn-xs" onclick="loadProcessPreset('Q10')">Q10</button>
               <button class="btn btn-xs" onclick="loadProcessPreset('Q11')">Q11</button>
               <button class="btn btn-xs" onclick="loadProcessPreset('Q12')">Q12</button>
@@ -1048,6 +1056,7 @@ let appState = {
   nextPointSeq: 1,
   processStates: [],
   processArrows: [],
+  processTriangle: null,
   highlightProcIdx: -1,
   zoom: 1,
   panX: 0,
@@ -1520,19 +1529,39 @@ function renderChart() {
     gOverlay.appendChild(svgEl("circle", { cx: px, cy: py, r: 6.2, fill: "var(--chart-point)", stroke: "#ffffff", "stroke-width": 2.2 }));
   }
 
-  // 4C. Process paths
+  // 4C. Process paths (+ optional Sensible/Latent Triangle)
   if (appState.processStates.length > 0) {
+    if (appState.processTriangle) {
+      const tri = appState.processTriangle;
+      const p1 = appState.processStates[tri.i1];
+      const pB = appState.processStates[tri.iB];
+      const p2 = appState.processStates[tri.i2];
+      if (p1 && pB && p2) {
+        const ptsStr = `${tx(p1.Tdb).toFixed(1)},${ty(p1.w*1000).toFixed(1)} ${tx(pB.Tdb).toFixed(1)},${ty(pB.w*1000).toFixed(1)} ${tx(p2.Tdb).toFixed(1)},${ty(p2.w*1000).toFixed(1)}`;
+        gOverlay.appendChild(svgEl("polygon", {
+          points: ptsStr,
+          fill: "var(--chart-process)",
+          opacity: "0.14"
+        }));
+      }
+    }
     appState.processArrows.forEach(arr => {
       const a = appState.processStates[arr.from];
       const b = appState.processStates[arr.to];
       if (!a || !b) return;
+      const strokeCol = arr.color || (arr.dashed ? "var(--text-muted)" : "var(--chart-process)");
       gOverlay.appendChild(svgEl("line", {
         x1: tx(a.Tdb), y1: ty(a.w * 1000), x2: tx(b.Tdb), y2: ty(b.w * 1000),
-        stroke: arr.dashed ? "var(--text-muted)" : "var(--chart-process)",
-        "stroke-width": arr.dashed ? 2 : 3.4,
+        stroke: strokeCol,
+        "stroke-width": arr.dashed ? 2.2 : 3.4,
         "stroke-dasharray": arr.dashed ? "6,4" : "none",
         "marker-end": arr.dashed ? "" : "url(#arrowHead)"
       }));
+      if (arr.legLabel) {
+        const mx = (tx(a.Tdb) + tx(b.Tdb)) / 2;
+        const my = (ty(a.w * 1000) + ty(b.w * 1000)) / 2;
+        drawBadge(gOverlay, mx, my + (arr.labelDy || 0), arr.legLabel, strokeCol, "middle");
+      }
     });
     appState.processStates.forEach((st, idx) => {
       const px = tx(st.Tdb), py = ty(st.w * 1000);
@@ -1562,6 +1591,7 @@ function clearChartCompletely() {
   appState.activeRay = "all";
   appState.processStates = [];
   appState.processArrows = [];
+  appState.processTriangle = null;
   appState.highlightProcIdx = -1;
   document.getElementById("chkShowSaved").checked = false;
   document.getElementById("chkPlotAllSaved").checked = false;
@@ -1755,6 +1785,7 @@ function updateStateUI(st) {
   appState.currentState = st;
   appState.processStates = [];
   appState.processArrows = [];
+  appState.processTriangle = null;
   appState.highlightProcIdx = -1;
   renderChart();
 
@@ -1995,7 +2026,34 @@ const procFields = {
     { id: "p_T2", label: "Stream 2 Tdb2 (°C)", val: 24 },
     { id: "p_m2", label: "Stream 2 Flow (m³/min or kg/s)", val: 425 },
     { id: "p_RH2", label: "Stream 2 RH2 (%)", val: 50 },
-    { id: "p_unit", label: "Flow Basis (1=m³/min, 2=kg/s)", val: 1 }
+    { id: "p_unit", label: "Flow Basis (وحدة التدفق)", type: "select", val: "1", options: [
+      { v: "1", t: "m³/min (Volume Flow)" },
+      { v: "2", t: "kg/s (Dry Air Mass)" }
+    ]}
+  ],
+  general: [
+    { id: "p_T1", label: "State 1: Tdb1 (°C)", val: 15 },
+    { id: "p_t1type", label: "State 1: 2nd Property", type: "select", val: "RH", options: [
+      { v: "RH", t: "RH1 (%)" },
+      { v: "w", t: "ω1 (g/kg)" },
+      { v: "Twb", t: "Twb1 (°C)" }
+    ]},
+    { id: "p_v1", label: "State 1: Value (RH/ω/Twb)", val: 80 },
+    { id: "p_T2", label: "State 2: Tdb2 (°C)", val: 25 },
+    { id: "p_t2type", label: "State 2: 2nd Property", type: "select", val: "RH", options: [
+      { v: "RH", t: "RH2 (%)" },
+      { v: "w", t: "ω2 (g/kg)" },
+      { v: "Twb", t: "Twb2 (°C)" }
+    ]},
+    { id: "p_v2", label: "State 2: Value (RH/ω/Twb)", val: 50 },
+    { id: "p_flow", label: "Air Flow Rate (معدل التدفق)", val: 0.8 },
+    { id: "p_fbasis", label: "Flow Basis (أساس التدفق)", type: "select", val: "m3s_2", options: [
+      { v: "m3s_1", t: "m³/s @ State 1 (Inlet)" },
+      { v: "m3s_2", t: "m³/s @ State 2 (Outlet)" },
+      { v: "m3m_1", t: "m³/min @ State 1" },
+      { v: "kgs", t: "kg/s (Dry Air)" },
+      { v: "kgm", t: "kg/min (Dry Air)" }
+    ]}
   ]
 };
 
@@ -2006,7 +2064,12 @@ function renderProcInputs() {
   procFields[type].forEach(f => {
     const div = document.createElement("div");
     div.className = "field";
-    div.innerHTML = `<label>${f.label}</label><input type="number" id="${f.id}" value="${f.val}" step="0.01" class="mono" />`;
+    if (f.type === "select") {
+      const opts = f.options.map(o => `<option value="${o.v}" ${o.v === String(f.val) ? "selected" : ""}>${o.t}</option>`).join("");
+      div.innerHTML = `<label>${f.label}</label><select id="${f.id}">${opts}</select>`;
+    } else {
+      div.innerHTML = `<label>${f.label}</label><input type="number" id="${f.id}" value="${f.val}" step="0.01" class="mono" />`;
+    }
     cont.appendChild(div);
   });
 }
@@ -2164,8 +2227,92 @@ function solveProcess(scroll = true) {
           `<span class="mvar">h<sub>3</sub></span> = ${frac('<span class="mvar">ṁ<sub>a1</sub>h<sub>1</sub></span> + <span class="mvar">ṁ<sub>a2</sub>h<sub>2</sub></span>', '<span class="mvar">ṁ<sub>a1</sub></span> + <span class="mvar">ṁ<sub>a2</sub></span>')}`,
           `<span class="mvar">h<sub>3</sub></span> = ${frac(`${ma1.toFixed(2)}(${s1.h.toFixed(2)}) + ${ma2.toFixed(2)}(${s2.h.toFixed(2)})`, ma3.toFixed(2))} = ${h3.toFixed(2)} kJ/kg`,
           `<span>T<sub>3</sub> = ${T3.toFixed(2)} °C</span><span>RH<sub>3</sub> = ${s3.RH.toFixed(2)}%</span>`);
+    } else if (type === "general") {
+      const t1Type = document.getElementById("p_t1type").value;
+      const t2Type = document.getElementById("p_t2type").value;
+      const s1 = solveFromPair("Tdb_" + t1Type, g("p_T1"), g("p_v1"), P); s1.label = "1 (In)";
+      const s2 = solveFromPair("Tdb_" + t2Type, g("p_T2"), g("p_v2"), P); s2.label = "2 (Out)";
+
+      const flowVal = g("p_flow");
+      const fBasis = document.getElementById("p_fbasis").value;
+      let ma_s = 0, maDesc = "";
+      if (fBasis === "m3s_1") { ma_s = flowVal / s1.v; maDesc = `${flowVal} / ${s1.v.toFixed(4)} = ${ma_s.toFixed(4)} kg/s`; }
+      else if (fBasis === "m3s_2") { ma_s = flowVal / s2.v; maDesc = `${flowVal} / ${s2.v.toFixed(4)} = ${ma_s.toFixed(4)} kg/s`; }
+      else if (fBasis === "m3m_1") { ma_s = (flowVal / s1.v) / 60; maDesc = `(${flowVal} / ${s1.v.toFixed(4)}) / 60 = ${ma_s.toFixed(4)} kg/s`; }
+      else if (fBasis === "kgs") { ma_s = flowVal; maDesc = `${ma_s.toFixed(4)} kg/s (given)`; }
+      else { ma_s = flowVal / 60; maDesc = `${flowVal} / 60 = ${ma_s.toFixed(4)} kg/s`; }
+
+      // Determine physically valid intermediate corner B for Sensible / Latent triangle
+      // If (T2, w1) is inside saturation curve, use B = (T2, w1): 1->B sensible, B->2 latent
+      // Otherwise (e.g., deep cooling & dehumidification), use B = (T1, w2): 1->B latent, B->2 sensible
+      const wSatT2 = omegaFromPv(Psat_kPa(s2.Tdb), P);
+      let sB, Qs_kW, QL_kW, leg1Label, leg2Label, leg1Col, leg2Col, bInfo;
+      if (s1.w <= wSatT2 * 1.001) {
+        sB = computeFullState(s2.Tdb, s1.w, P);
+        sB.label = "B (Corner)";
+        Qs_kW = ma_s * (sB.h - s1.h);
+        QL_kW = ma_s * (s2.h - sB.h);
+        leg1Label = `Qs=${Qs_kW.toFixed(1)} kW`;
+        leg2Label = `QL=${QL_kW.toFixed(1)} kW`;
+        leg1Col = "#d97706";
+        leg2Col = "#059669";
+        bInfo = `B = (Tdb2=${s2.Tdb.toFixed(1)}°C, ω1=${(s1.w*1000).toFixed(2)} g/kg), hB = ${sB.h.toFixed(2)} kJ/kg`;
+      } else {
+        sB = computeFullState(s1.Tdb, s2.w, P);
+        sB.label = "B (Corner)";
+        QL_kW = ma_s * (sB.h - s1.h);
+        Qs_kW = ma_s * (s2.h - sB.h);
+        leg1Label = `QL=${QL_kW.toFixed(1)} kW`;
+        leg2Label = `Qs=${Qs_kW.toFixed(1)} kW`;
+        leg1Col = "#059669";
+        leg2Col = "#d97706";
+        bInfo = `B = (Tdb1=${s1.Tdb.toFixed(1)}°C, ω2=${(s2.w*1000).toFixed(2)} g/kg), hB = ${sB.h.toFixed(2)} kJ/kg`;
+      }
+
+      const Qtot_kW = ma_s * (s2.h - s1.h);
+      const mw_s = ma_s * (s2.w - s1.w); // + added, - condensed
+      const denomSHF = Math.abs(Qs_kW) + Math.abs(QL_kW);
+      const SHF = denomSHF > 1e-6 ? Math.abs(Qs_kW) / denomSHF : 1.0;
+
+      // Exact condensate enthalpy correction if cooling & dehumidifying (w2 < w1)
+      const isCondensing = mw_s < -1e-7;
+      const hf2 = 4.186 * Math.max(0, s2.Tdb);
+      const Q_with_cond_kW = isCondensing ? (ma_s * (s1.h - s2.h) - Math.abs(mw_s) * hf2) : Math.abs(Qtot_kW);
+
+      const procName = (s2.Tdb > s1.Tdb + 0.05 ? "Heating" : s2.Tdb < s1.Tdb - 0.05 ? "Cooling" : "Isothermal")
+        + " & " + (s2.w > s1.w + 1e-5 ? "Humidifying" : s2.w < s1.w - 1e-5 ? "Dehumidifying" : "Const ω");
+
+      states = [s1, sB, s2];
+      arrows = [
+        { from: 0, to: 1, dashed: true, color: leg1Col, legLabel: leg1Label, labelDy: 14 },
+        { from: 1, to: 2, dashed: true, color: leg2Col, legLabel: leg2Label, labelDy: -14 },
+        { from: 0, to: 2 }
+      ];
+      appState.processTriangle = { i1: 0, iB: 1, i2: 2 };
+
+      summary = [
+        { k: "Total Heat (Qtot)", v: `${Math.abs(Qtot_kW).toFixed(2)} kW`, s: `${procName} (${(Math.abs(Qtot_kW)/3.51685).toFixed(2)} TR)`, idx: 2 },
+        { k: "Sensible Heat (Qs)", v: `${Math.abs(Qs_kW).toFixed(2)} kW`, s: Qs_kW >= 0 ? "Added (+)" : "Removed (−)", idx: 1 },
+        { k: "Latent Heat (QL)", v: `${Math.abs(QL_kW).toFixed(2)} kW`, s: `SHF = ${SHF.toFixed(3)}`, idx: 1 },
+        { k: isCondensing ? "Water Condensed" : "Water Added", v: `${(Math.abs(mw_s)*1000).toFixed(3)} g/s`, s: `${Math.abs(mw_s).toFixed(5)} kg/s | ${(Math.abs(mw_s)*3600).toFixed(2)} kg/hr`, idx: 2 },
+        { k: "Dry Air Mass (ṁa)", v: `${ma_s.toFixed(4)} kg/s`, s: `${(ma_s*60).toFixed(2)} kg/min`, idx: 0 }
+      ];
+      if (isCondensing) {
+        summary.push({ k: "Q̇ (with Condensate hf2)", v: `${Q_with_cond_kW.toFixed(2)} kW`, s: `hf(${s2.Tdb.toFixed(0)}°C) ≈ ${hf2.toFixed(1)} kJ/kg`, idx: 2 });
+      }
+
+      eqHtml =
+        buildEqCard(1, "Dry Air Mass Flow & Moisture Transfer (ṁa & ṁw)",
+          `<span class="mvar">ṁ<sub>a</sub></span> = ${frac('<span class="mvar">V̇</span>', '<span class="mvar">v</span>')} &nbsp;,&nbsp; <span class="mvar">ṁ<sub>w</sub></span> = <span class="mvar">ṁ<sub>a</sub></span>(<span class="mvar">ω<sub>2</sub></span> − <span class="mvar">ω<sub>1</sub></span>)`,
+          `<span class="mvar">ṁ<sub>a</sub></span> = ${maDesc} &nbsp;|&nbsp; <span class="mvar">ṁ<sub>w</sub></span> = ${ma_s.toFixed(4)} × (${s2.w.toFixed(5)} − ${s1.w.toFixed(5)})`,
+          `<span>ṁ<sub>w</sub> = ${mw_s.toFixed(6)} kg/s (${(mw_s*1000).toFixed(3)} g/s)</span><span>${isCondensing ? "Dehumidification" : "Humidification"}</span>`) +
+        buildEqCard(2, "Total, Sensible & Latent Heat + SHF",
+          `<span class="mvar">Q̇<sub>tot</sub></span> = <span class="mvar">ṁ<sub>a</sub></span>(<span class="mvar">h<sub>2</sub></span> − <span class="mvar">h<sub>1</sub></span>) &nbsp;,&nbsp; <span class="mvar">SHF</span> = ${frac('|<span class="mvar">Q̇<sub>s</sub></span>|', '|<span class="mvar">Q̇<sub>s</sub></span>| + |<span class="mvar">Q̇<sub>L</sub></span>|')}`,
+          `${bInfo}<br/><span class="mvar">Q̇<sub>tot</sub></span> = ${ma_s.toFixed(4)} × (${s2.h.toFixed(2)} − ${s1.h.toFixed(2)}) = ${Qtot_kW.toFixed(2)} kW${isCondensing ? `<br/>With condensate energy: Q̇ = ${ma_s.toFixed(4)}(${s1.h.toFixed(2)}−${s2.h.toFixed(2)}) − ${Math.abs(mw_s).toFixed(5)}(${hf2.toFixed(1)}) = <strong>${Q_with_cond_kW.toFixed(2)} kW</strong>` : ""}`,
+          `<span>Q̇<sub>s</sub> = ${Qs_kW.toFixed(2)} kW</span><span>Q̇<sub>L</sub> = ${QL_kW.toFixed(2)} kW</span><span>SHF = ${SHF.toFixed(3)}</span>`);
     }
 
+    if (type !== "general") appState.processTriangle = null;
     appState.processStates = states;
     appState.processArrows = arrows;
     appState.highlightProcIdx = -1;
@@ -2209,7 +2356,9 @@ window.loadProcessPreset = function(code) {
 
   if (code === "Q4") { setP(101.325); setType("sensible"); setVals({ p_T1: 35, p_RH1: 50, p_T2: 25, p_V: 40 }); }
   else if (code === "Q5") { setP(101.325); setType("sensible"); setVals({ p_T1: 20, p_RH1: 75, p_T2: 30, p_V: 90 }); }
+  else if (code === "Q6") { setP(101.325); setType("general"); setVals({ p_T1: 15, p_t1type: "RH", p_v1: 80, p_T2: 25, p_t2type: "RH", p_v2: 50, p_flow: 0.8, p_fbasis: "m3s_2" }); }
   else if (code === "Q8") { setP(101.325); setType("washer"); setVals({ p_T1: 35, p_RH1: 50, p_eff: 85 }); }
+  else if (code === "Q9") { setP(100); setType("general"); setVals({ p_T1: 38, p_t1type: "RH", p_v1: 75, p_T2: 18, p_t2type: "RH", p_v2: 85, p_flow: 1, p_fbasis: "kgs" }); }
   else if (code === "Q10") { setP(101.325); setType("desiccant"); setVals({ p_T1: 21, p_RH1: 100, p_RH2: 20, p_T3: 21 }); }
   else if (code === "Q11") { setP(100); setType("heat_humid"); setVals({ p_T1: 10, p_RH1: 30, p_T2: 22, p_T3: 25, p_RH3: 60, p_V: 45 }); }
   else if (code === "Q12") { setP(101.325); setType("coil_adp"); setVals({ p_T1: 35, p_RH1: 50, p_ADP: 5, p_BF: 0.15, p_ma: 100 }); }
